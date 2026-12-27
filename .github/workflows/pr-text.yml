@@ -1,0 +1,32 @@
+name: PR text
+
+on:
+    pull_request:
+        types: [opened, synchronize, reopened, edited]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: pr-text-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+jobs:
+    conventions:
+        if: github.event.pull_request.user.login != 'dependabot[bot]'
+        runs-on: ubuntu-latest
+        timeout-minutes: 2
+
+        steps:
+            - name: Check out repository
+              uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+                  fetch-depth: 0
+
+            - name: Check commits, title and description
+              env:
+                  RANGE: ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
+                  PR_TITLE: ${{ github.event.pull_request.title }}
+                  PR_BODY: ${{ github.event.pull_request.body }}
+              run: bash .github/scripts/check-pr-text.sh
