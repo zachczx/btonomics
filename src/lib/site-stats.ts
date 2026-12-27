@@ -14,22 +14,3 @@ export async function getSiteStats() {
         years: Math.max(1, new Date().getFullYear() - startYear),
     }
 }
-
-const WORDS = [
-    'zero',
-    'one',
-    'two',
-    'three',
-    'four',
-    'five',
-    'six',
-    'seven',
-    'eight',
-    'nine',
-    'ten',
-]
-
-/** Spell out small numbers for running copy: 8 becomes "eight", 11 stays "11". */
-export function numberWord(n: number): string {
-    return WORDS[n] ?? String(n)
-}

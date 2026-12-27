@@ -1,0 +1,28 @@
+---
+// A row of large counts, each a link. Sets no colours of its own, so it sits on any band.
+// Pass counts from getSiteStats(), never typed numbers.
+interface Props {
+    figures: { value: number; label: string; href: string }[]
+}
+const { figures } = Astro.props
+---
+
+<ul class="border-rule grid grid-cols-2 border-y md:grid-cols-4">
+    {figures.map(({ value, label, href }) => (
+        <li class="border-rule even:border-l max-md:nth-[n+3]:border-t md:not-first:border-l">
+            <a
+                href={href}
+                class:list={[
+                    'hover:text-link-hover block h-full py-6 transition-colors lg:py-8',
+                    // the outer cells line up with the page column
+                    'in-[li:nth-child(even)]:pl-5 md:in-[li:not(:first-child)]:pl-6',
+                ]}
+            >
+                <span class="type-numeral block text-[clamp(3rem,6vw,5.5rem)] tabular-nums">
+                    {value}
+                </span>
+                <span class="mt-2 block text-[15px]">{label}</span>
+            </a>
+        </li>
+    ))}
+</ul>
