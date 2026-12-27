@@ -3,6 +3,7 @@ import { Image } from 'astro:assets'
 import BandHeading from '../components/BandHeading.astro'
 import CategoryColumns from '../components/CategoryColumns.astro'
 import CompareSlider from '../components/CompareSlider.astro'
+import FigureRow from '../components/FigureRow.astro'
 import FormattedDate from '../components/FormattedDate.astro'
 import PostRow from '../components/PostRow.astro'
 import RenovationSteps from '../components/RenovationSteps.astro'
@@ -13,11 +14,18 @@ import { buyingGuides, diyGuides, featuredVerdicts, renovationSteps } from '../d
 import render from '../images/3_concept1_header-topaz-enhance-4x.webp'
 import reality from '../images/36_upload_IMG_20180730_204953_header.jpg'
 import Layout from '../layouts/Layout.astro'
-import { getSiteStats, numberWord } from '../lib/site-stats'
+import { getSiteStats } from '../lib/site-stats'
 import { CleanAndSort, getPostUrl, resolvePicks } from '../lib/utils'
 
 const allPosts = await CleanAndSort()
 const { postCount, guideCount, verdictCount, years } = await getSiteStats()
+
+const figures = [
+    { value: postCount, label: 'posts', href: '/blog' },
+    { value: guideCount, label: 'guides', href: '/guides' },
+    { value: verdictCount, label: 'verdicts', href: '/verdicts' },
+    { value: years, label: 'years living in it', href: '/about-us' },
+]
 
 const steps = resolvePicks(allPosts, renovationSteps)
 const shortLists = [
@@ -43,11 +51,7 @@ const categoryName = (slug: string) => getCategoryBySlug(slug)?.name ?? slug
                     What the render promised, what the flat delivered.
                 </h1>
                 <div class="max-w-[380px] flex-[1_1_300px] lg:basis-[350px]">
-                    <p>
-                        How we renovated a 4-room HDB flat, and how it has held up since.{' '}
-                        {guideCount} guides to doing it yourself and {verdictCount} verdicts on what
-                        we paid for, written over {numberWord(years)} years.
-                    </p>
+                    <p>How we renovated a 4-room HDB flat, and how it has held up since.</p>
                     <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-base">
                         <a href="/guides" class="pill pill-solid">
                             Start with the guides
@@ -77,6 +81,9 @@ const categoryName = (slug: string) => getCategoryBySlug(slug)?.name ?? slug
     <!-- ============ GUIDES, lower wall ============ -->
     <section id="guides" class="on-eclipse pt-4 pb-26">
         <div class="shell">
+            <div class="mb-20">
+                <FigureRow figures={figures} />
+            </div>
             <BandHeading
                 title="Renovation, step by step"
                 action={{ href: '/guides', label: `All ${guideCount} guides` }}

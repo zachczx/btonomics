@@ -45,7 +45,7 @@ There is **one** browse axis: the `category` string in each post's frontmatter �
 
 ### Routes
 
-- `/` (`pages/index.astro`) — hero with the render/photo `<CompareSlider>`, guides (eight numbered steps plus two short lists), three verdicts, latest 6 posts, category columns. The guides and verdicts are hand-picked in `src/data/homepage.ts`; `resolvePicks()` fails the build if a slug there no longer exists. Each step also carries its own photo and caption there, because several of those posts have memes for covers.
+- `/` (`pages/index.astro`) — hero with the render/photo `<CompareSlider>`, a row of live counts (`<FigureRow>`, which belongs in the guides band because the hero's wall line is tuned to the hero's height), guides (eight numbered steps plus two short lists), three verdicts, latest 6 posts, category columns. The guides and verdicts are hand-picked in `src/data/homepage.ts`; `resolvePicks()` fails the build if a slug there no longer exists. Each step also carries its own photo and caption there, because several of those posts have memes for covers.
 - `/guides` — the main way into the site: the numbered renovation steps, then every post tagged `Guide` (case-sensitive) in a sortable `<PostGrid>`.
 - `/[category]/` — one of the 5 category listings: page header, sortable `<PostGrid>`, then the other categories.
 - `/[category]/[id]` — a post; `id` is the post `slug`. Renders MDX `<Content />` inside `<Prose>` with a sticky `<TableOfContents>` (plus a collapsible mobile TOC) built from `render()` headings, a byline read-time estimate, and a related-posts grid (`getRelatedPosts`). The eight renovation-step posts also link to a `<StepNav>` above that grid: where the post falls in the eight, and the steps either side.
