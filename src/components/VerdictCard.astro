@@ -29,8 +29,8 @@ const d = post.data
             <Image
                 src={d.image}
                 alt={alt}
-                widths={[360, 540, 720]}
-                sizes="(min-width: 1240px) 350px, (min-width: 768px) 29vw, 90vw"
+                widths={[360, 540, 720, 912]}
+                sizes="(min-width: 2000px) 456px, (min-width: 1590px) calc(26vw - 64px), (min-width: 1240px) 350px, (min-width: 768px) 29vw, 90vw"
                 class:list={['w-full rounded object-cover', tall ? 'aspect-4/5' : 'aspect-4/3']}
             />
         )}
@@ -42,5 +42,5 @@ const d = post.data
             {d.title}
         </Heading>
     </a>
-    {d.verdict && <p class="text-muted mt-3.5 text-base">{d.verdict}</p>}
+    {d.verdict && <p class="text-muted mt-3.5 max-w-[26rem] text-base">{d.verdict}</p>}
 </article>

@@ -13,6 +13,12 @@ interface Props {
 }
 const { post, heading: Heading = 'h2' } = Astro.props
 const d = post.data
+// Covers under 600px wide have no larger version to offer, and are served as they are.
+const responsive = d.image &&
+    d.image.width > 600 && {
+        widths: [600, 912],
+        sizes: '(min-width: 2000px) 456px, (min-width: 1590px) calc(26vw - 64px), (min-width: 1240px) 350px, (min-width: 1024px) 29vw, (min-width: 640px) 44vw, 90vw',
+    }
 ---
 
 <article data-date={d.pubDate.valueOf()} data-rating={d.rating ?? ''} data-mood={d.mood ?? ''}>
@@ -23,6 +29,7 @@ const d = post.data
                 alt=""
                 width={600}
                 height={450}
+                {...responsive}
                 class="aspect-4/3 w-full rounded object-cover"
             />
         ) : (
