@@ -1,0 +1,37 @@
+---
+// The five-blade walnut fan in the living room. The video is on white and multiplied into the band,
+// so it needs no transparency. Visitors who ask for less motion get the still.
+import { Image } from 'astro:assets'
+import still from '../../images/fixtures/fan.webp'
+import spinAv1 from '../../images/fixtures/fan-spin.webm'
+import spinH264 from '../../images/fixtures/fan-spin.mp4'
+
+interface Props {
+    class?: string
+}
+const { class: className } = Astro.props
+---
+
+<div class={className} aria-hidden="true">
+    <video
+        class="w-full mix-blend-multiply motion-reduce:hidden"
+        width={still.width}
+        height={still.height}
+        poster={still.src}
+        autoplay
+        muted
+        loop
+        playsinline
+        disablepictureinpicture
+    >
+        <source src={spinAv1} type="video/webm; codecs=av01.0.05M.08" />
+        <source src={spinH264} type="video/mp4" />
+    </video>
+    <Image
+        src={still}
+        alt=""
+        width={600}
+        densities={[1, 1.5]}
+        class="hidden w-full mix-blend-multiply motion-reduce:block"
+    />
+</div>

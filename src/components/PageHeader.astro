@@ -1,14 +1,18 @@
 ---
 // Top of every listing page: the upper wall. The default slot is the introduction beside
 // the title; "below" takes anything that belongs under both, such as counts or tags.
+import CeilingFan from './fixtures/CeilingFan.astro'
+
 interface Props {
     title: string
     crumbs?: { label: string; href: string }[]
+    /** main pages: the ceiling fan on the right, the introduction under the title */
+    fan?: boolean
 }
-const { title, crumbs = [] } = Astro.props
+const { title, crumbs = [], fan = false } = Astro.props
 ---
 
-<div class="shell pt-6 pb-14 lg:pt-12 lg:pb-18">
+<div class:list={['shell pb-14 lg:pb-18', !fan && 'pt-6 lg:pt-12']}>
     {crumbs.length > 0 && (
         <nav class="text-muted mb-6 flex gap-2 text-[15px]" aria-label="Breadcrumb">
             {crumbs.map((crumb) => (
@@ -22,14 +26,26 @@ const { title, crumbs = [] } = Astro.props
             <span aria-current="page">{title}</span>
         </nav>
     )}
-    <div class="flex flex-wrap items-end justify-between gap-x-18 gap-y-6">
-        <h1 class="type-page flex-[999_1_min(420px,100%)] text-balance">{title}</h1>
-        {Astro.slots.has('default') && (
-            <div class="max-w-[440px] flex-[1_1_300px] lg:basis-[400px]">
-                <slot />
+    {fan ? (
+        <div class="grid gap-x-18 gap-y-8 border-t border-current lg:grid-cols-2">
+            <CeilingFan class="mx-auto w-full max-w-[300px] lg:order-last lg:max-w-[520px]" />
+            <div class="max-w-[520px] self-end lg:pt-12">
+                <h1 class="type-page">{title}</h1>
+                <div class="mt-5 max-w-[440px]">
+                    <slot />
+                </div>
             </div>
-        )}
-    </div>
+        </div>
+    ) : (
+        <div class="flex flex-wrap items-end justify-between gap-x-18 gap-y-6">
+            <h1 class="type-page flex-[999_1_min(420px,100%)] text-balance">{title}</h1>
+            {Astro.slots.has('default') && (
+                <div class="max-w-[440px] flex-[1_1_300px] lg:basis-[400px]">
+                    <slot />
+                </div>
+            )}
+        </div>
+    )}
     {Astro.slots.has('below') && (
         <div class="mt-8">
             <slot name="below" />

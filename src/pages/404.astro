@@ -2,6 +2,7 @@
 import '../styles/global.css'
 import Navbar from '../components/Navbar.astro'
 import Footer from '../layouts/Footer.astro'
+import CeilingFan from '../components/fixtures/CeilingFan.astro'
 import CategoryColumns from '../components/CategoryColumns.astro'
 ---
 
@@ -24,6 +25,11 @@ import CategoryColumns from '../components/CategoryColumns.astro'
         <Navbar />
 
         <main>
+            <div class="shell">
+                <div class="border-t border-current">
+                    <CeilingFan class="mx-auto w-full max-w-[600px]" />
+                </div>
+            </div>
             <div class="shell flex flex-wrap items-end gap-x-18 gap-y-8 pt-10 pb-18 lg:pt-16">
                 <p
                     class="type-numeral text-[clamp(7rem,24vw,17rem)] leading-[0.75]"
