@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
+Guidance for coding agents working in this repository. `CLAUDE.md` only imports this file, so edit this one.
 
 ## What this is
 
@@ -81,6 +81,17 @@ Search uses **astro-pagefind**. The index is generated only during `pnpm build`,
 
 - Indentation is 4 spaces (see existing `.astro`/`.ts` files); Prettier + `prettier-plugin-astro` + `prettier-plugin-tailwindcss` enforce formatting and class ordering.
 - New posts: create `src/data/blog/<folder>/<slug>/index.mdx`, co-locate images in that folder, set `slug` in frontmatter to match the folder name (URLs depend on it), and set `category` to one of the five canonical values in `categories.ts`. Tags are independent, case-sensitive secondary facets that generate `/tag/<tag>` pages; reuse an existing tag spelling where possible.
+
+## Commits and pull requests
+
+The same conventions as Cubby and zixianchen.com. `.github/workflows/pr-text.yml` checks the ones marked (CI).
+
+- Never commit to `main`. Branch from the latest `main` as `<type>/<short-name>`, such as `feat/guides-page`, and open a pull request. Merging deploys to production, so merge only when the owner asks.
+- Commit subjects and pull request titles are `<type>: <imperative summary>`, with no scope (CI). Types: `feat`, `fix`, `refactor`, `chore`, `docs`, `test`, `perf`, `style`, `build`, `ci`, `revert`. `style` is for formatting only; a visual change is `feat` or `fix`. A new post is `feat`.
+- Keep commit subjects to 72 characters and pull request titles to 65, which leaves room for the ` (#123)` a squash merge adds, so GitHub never cuts them off (CI). Detail goes in the body, not the subject.
+- Give any non-trivial commit a body: a short paragraph on why if it helps, then `- ` bullets with no blank lines between them, each saying what changed and why it matters. For a fix, name the failure first.
+- Build the pull request description from those commit bodies, then add the checks that were run, known risks, and screenshots for visual changes. It can't be empty (CI).
+- No agent attribution in commits, titles, descriptions or squash messages: no session links, agent co-author trailers or "generated with" lines (CI). `.claude/settings.json` turns off Claude Code's own.
 
 ## Historical note
 
