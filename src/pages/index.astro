@@ -156,9 +156,9 @@ const archiveTitle = `${numberWord(categories.length)} rooms in the archive`
                             class="aspect-16/10 w-full rounded object-cover"
                         />
                     )}
-                    <span class="text-sm tabular-nums">
-                        <FormattedDate date={feature.data.pubDate} />,{' '}
-                        {categoryName(feature.data.category)}
+                    <span class="flex flex-wrap gap-x-4 text-sm">
+                        <FormattedDate date={feature.data.pubDate} />
+                        <span>{categoryName(feature.data.category)}</span>
                     </span>
                     <h3 class="type-feature">
                         <a

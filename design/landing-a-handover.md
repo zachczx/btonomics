@@ -65,6 +65,8 @@ Radius is 4 px on images and 999 px on the two pill buttons. Nothing else is rou
 
 ## Type
 
+> Superseded: the site now uses Figtree. The current type values are the `type-*` utilities in `global.css`.
+
 One family, Archivo variable, using its width axis: expanded (125%) and light for display, normal width for text.
 
 - `pnpm add @fontsource-variable/archivo`. Follow the existing `@font-face` pattern in `global.css`, but point at the file that carries both the weight and width axes (look in `node_modules/@fontsource-variable/archivo/files/`; expected `archivo-latin-wdth-normal.woff2`, verify) and declare `font-weight: 100 900; font-stretch: 62% 125%`.
