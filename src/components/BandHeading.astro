@@ -1,0 +1,17 @@
+---
+// Heading row at the top of a band.
+interface Props {
+    title: string
+    action?: { href: string; label: string }
+}
+const { title, action } = Astro.props
+---
+
+<div class="mb-14 flex flex-wrap items-baseline justify-between gap-x-12 gap-y-4">
+    <h2 class="type-section">{title}</h2>
+    {action && (
+        <a href={action.href} class="link-line text-base">
+            {action.label}
+        </a>
+    )}
+</div>

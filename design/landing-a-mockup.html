@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BTOnomics home, sleek direction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+body{margin:0;background:#2b1e18}
+a{color:#2b1e18;text-decoration:none}a:hover{color:#6f4508}
+.s-dark a,a.s-dark{color:#efeeea}.s-dark a:hover,a.s-dark:hover{color:#f2b544}
+a:focus-visible{outline:2px solid #b0760f;outline-offset:3px}
+.s-range:focus-visible+.s-handle{box-shadow:0 0 0 4px #2b1e18}
+</style>
+</helmet>
+<div style="font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: #2b1e18; background: #efeeea; font-size: 17px; line-height: 1.55">
+
+<header style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 28px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px">
+<a href="@@site@@/" style="font-stretch: 125%; font-weight: 600; font-size: 20px; letter-spacing: -0.01em">BTOnomics</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px">
+<a href="#guides">Guides</a>
+<a href="@@site@@/verdicts">Verdicts</a>
+<a href="@@site@@/renovation">Renovation</a>
+<a href="@@site@@/honest-reviews">Reviews</a>
+<a href="@@site@@/shopping">Shopping</a>
+<a href="@@site@@/maintenance">Maintenance</a>
+<a href="@@site@@/general">General</a>
+<a href="@@site@@/about-us">About</a>
+</nav>
+<a href="@@site@@/search" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 22px; border: 1px solid #2b1e18; border-radius: 999px; font-size: 15px">Search 52 posts</a>
+</header>
+
+<section style="background: linear-gradient(to bottom, #efeeea 0%, #efeeea 64%, #c9cbcb 64%, #c9cbcb 100%); padding-bottom: 96px">
+<div style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px) 0">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 72px; margin-bottom: 56px">
+<h1 style="margin: 0; flex: 999 1 520px; font-stretch: 125%; font-weight: 250; font-size: clamp(2.4rem, 5.6vw, 5.25rem); line-height: 1; letter-spacing: -0.04em; text-wrap: balance">What the render promised, what the flat delivered.</h1>
+<div style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0">How we renovated a 4-room HDB flat, and how it has held up since. 21 guides to doing it yourself and 16 verdicts on what we paid for, written over eight years.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<a class="s-dark" href="#guides" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; background: #2b1e18; border-radius: 999px; font-weight: 500; font-size: 16px">Start with the guides</a>
+<a href="@@site@@/verdicts" style="text-decoration: underline; text-underline-offset: 5px; font-size: 16px">Read the verdicts</a>
+</div>
+</div>
+</div>
+<figure style="margin: 0">
+<div style="position: relative; aspect-ratio: 16 / 8.5; min-height: 260px; overflow: hidden; background: #c9cbcb; border-radius: 4px">
+<img src="@@render@@" alt="3D render of the planned living and dining room, drawn in February 2018" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img src="@@reality@@" alt="The same living and dining room, finished, in July 2018" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: {{clip}}">
+<input class="s-range" type="range" min="0" max="100" step="1" value="{{pos}}" onChange="{{onPos}}" aria-label="Slide between the render and the finished room" style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize">
+<div class="s-handle" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{left}}; width: 2px; margin-left: -1px; background: #f2b544; pointer-events: none">
+<div style="position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #f2b544; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2b1e18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6"></path><path d="M15 6l6 6-6 6"></path></svg>
+</div>
+</div>
+</div>
+<figcaption style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 14px; font-size: 14px">
+<span>Left of the line: the 3D render, February 2018</span>
+<span>Right of the line: the same room, July 2018. Drag to compare.</span>
+</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="guides" style="background: #c9cbcb; padding: 16px 0 104px">
+<div style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 48px; margin-bottom: 56px">
+<h2 style="margin: 0; font-stretch: 125%; font-weight: 250; font-size: clamp(1.9rem, 3.6vw, 3.25rem); line-height: 1.02; letter-spacing: -0.035em">The renovation, step by step</h2>
+<a href="@@site@@/tag/Guide" style="text-decoration: underline; text-underline-offset: 5px; font-size: 16px">All 21 guides</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px 72px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+<img src="@@painting@@" alt="The empty living room mid-renovation, walls freshly painted white over grey" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px">
+<figcaption style="font-size: 14px">April 2018. The two-tone walls are done, the floor is not.</figcaption>
+</figure>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-bottom: 1px solid #9a9c9c">
+<li><a href="@@site@@/general/choosing-between-an-id-or-contractor" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 17px 0; border-top: 1px solid #9a9c9c"><span style="font-stretch: 125%; font-weight: 200; font-size: 30px; line-height: 1; letter-spacing: -0.04em">1</span><span style="font-weight: 500; font-size: 19px; line-height: 1.3">Choosing between an ID and a contractor</span><span style="font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap">Jan 2018</span></a></li>
+<li><a href="@@site@@/renovation/bto-key-collection-and-rectification-work" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 17px 0; border-top: 1px solid #9a9c9c"><span style="font-stretch: 125%; font-weight: 200; font-size: 30px; line-height: 1; letter-spacing: -0.04em">2</span><span style="font-weight: 500; font-size: 19px; line-height: 1.3">Key collection and defect checks</span><span style="font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap">Mar 2018</span></a></li>
+<li><a href="@@site@@/renovation/having-hdb-do-cement-screeding-for-our-bto-home" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 17px 0; border-top: 1px solid #9a9c9c"><span style="font-stretch: 125%; font-weight: 200; font-size: 30px; line-height: 1; letter-spacing: -0.04em">3</span><span style="font-weight: 500; font-size: 19px; line-height: 1.3">Cement screeding</span><span style="font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap">Apr 2018</span></a></li>
+<li><a href="@@site@@/shopping/how-to-choose-an-aircon-for-your-bto" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 17px 0; border-top: 1px solid #9a9c9c"><span style="font-stretch: 125%; font-weight: 200; font-size: 30px; line-height: 1; letter-spacing: -0.04em">4</span><span style="font-weight: 500; font-size: 19px; line-height: 1.3">Choosing an aircon</span><span style="font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap">Apr 2018</span></a></li>
+<li><a href="@@site@@/renovation/multi-tone-painting-works-for-greater-contrast" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 17px 0; border-top: 1px solid #9a9c9c"><span style="font-stretch: 125%; font-weight: 200; font-size: 30px; line-height: 1; letter-spacing: -0.04em">5</span><span style="font-weight: 500; font-size: 19px; line-height: 1.3">Multi-tone painting</span><span style="font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap">Apr 2018</span></a></li>
+<li><a href="@@site@@/shopping/choosing-vinyl-tile-laminate-or-cement-flooring-for-btos" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 17px 0; border-top: 1px solid #9a9c9c"><span style="font-stretch: 125%; font-weight: 200; font-size: 30px; line-height: 1; letter-spacing: -0.04em">6</span><span style="font-weight: 500; font-size: 19px; line-height: 1.3">Vinyl, tile, laminate or cement flooring</span><span style="font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap">May 2018</span></a></li>
+<li><a href="@@site@@/shopping/how-to-buy-lights-from-taobao" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 17px 0; border-top: 1px solid #9a9c9c"><span style="font-stretch: 125%; font-weight: 200; font-size: 30px; line-height: 1; letter-spacing: -0.04em">7</span><span style="font-weight: 500; font-size: 19px; line-height: 1.3">Buying the lights from Taobao</span><span style="font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap">May 2018</span></a></li>
+<li><a href="@@site@@/renovation/our-hdb-cabinet-design-kitchen-cabinets-wardrobe-storage-settee" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 17px 0; border-top: 1px solid #9a9c9c"><span style="font-stretch: 125%; font-weight: 200; font-size: 30px; line-height: 1; letter-spacing: -0.04em">8</span><span style="font-weight: 500; font-size: 19px; line-height: 1.3">Kitchen cabinets, wardrobes and the settee</span><span style="font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap">Jun 2018</span></a></li>
+</ol>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 48px 72px; margin-top: 80px">
+<div>
+<h3 style="margin: 0 0 18px; font-stretch: 112%; font-weight: 500; font-size: 21px; letter-spacing: -0.01em">Buying guides</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-bottom: 1px solid #9a9c9c">
+<li><a href="@@site@@/shopping/how-to-buy-and-ship-from-taobao-to-singapore" style="display: block; padding: 15px 0; border-top: 1px solid #9a9c9c; font-weight: 500; font-size: 18px; line-height: 1.3">Shopping and shipping from Taobao to Singapore</a></li>
+<li><a href="@@site@@/shopping/should-you-buy-furniture-from-taobao-or-ikea" style="display: block; padding: 15px 0; border-top: 1px solid #9a9c9c; font-weight: 500; font-size: 18px; line-height: 1.3">Furniture from Taobao or IKEA?</a></li>
+<li><a href="@@site@@/shopping/guide-on-buying-a-bed" style="display: block; padding: 15px 0; border-top: 1px solid #9a9c9c; font-weight: 500; font-size: 18px; line-height: 1.3">Buying a bed on a budget</a></li>
+<li><a href="@@site@@/shopping/how-to-choose-basins-and-taps-for-your-hdb-homes" style="display: block; padding: 15px 0; border-top: 1px solid #9a9c9c; font-weight: 500; font-size: 18px; line-height: 1.3">Choosing basins and taps</a></li>
+<li><a href="@@site@@/renovation/getting-ceiling-fans-for-a-bto" style="display: block; padding: 15px 0; border-top: 1px solid #9a9c9c; font-weight: 500; font-size: 18px; line-height: 1.3">Getting ceiling fans for a BTO</a></li>
+</ul>
+</div>
+<div>
+<h3 style="margin: 0 0 18px; font-stretch: 112%; font-weight: 500; font-size: 21px; letter-spacing: -0.01em">Doing it yourself</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-bottom: 1px solid #9a9c9c">
+<li><a href="@@site@@/maintenance/how-change-ceiling-led-light-bulb-recessed-downlight" style="display: block; padding: 15px 0; border-top: 1px solid #9a9c9c; font-weight: 500; font-size: 18px; line-height: 1.3">Changing a recessed LED downlight</a></li>
+<li><a href="@@site@@/maintenance/clean-glass-toilet-shower-screen" style="display: block; padding: 15px 0; border-top: 1px solid #9a9c9c; font-weight: 500; font-size: 18px; line-height: 1.3">Cleaning a glass shower screen</a></li>
+<li><a href="@@site@@/renovation/diy-washing-machine-installation" style="display: block; padding: 15px 0; border-top: 1px solid #9a9c9c; font-weight: 500; font-size: 18px; line-height: 1.3">Installing a washing machine yourself</a></li>
+<li><a href="@@site@@/general/hdb-wifi-setup-asus-router-deco-mesh" style="display: block; padding: 15px 0; border-top: 1px solid #9a9c9c; font-weight: 500; font-size: 18px; line-height: 1.3">HDB WiFi with a router and a mesh</a></li>
+<li><a href="@@site@@/shopping/taobao-tips-faqs-shopping-shipping-taobao" style="display: block; padding: 15px 0; border-top: 1px solid #9a9c9c; font-weight: 500; font-size: 18px; line-height: 1.3">Taobao tips and FAQs</a></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="s-dark" style="background: #2b1e18; color: #efeeea; padding: 104px 0">
+<div style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 48px; margin-bottom: 56px">
+<h2 style="margin: 0; font-stretch: 125%; font-weight: 250; font-size: clamp(1.9rem, 3.6vw, 3.25rem); line-height: 1.02; letter-spacing: -0.035em">Verdicts, with the price attached</h2>
+<a href="@@site@@/verdicts" style="text-decoration: underline; text-underline-offset: 5px; font-size: 16px">All 16 verdicts</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px 32px">
+
+<article style="display: flex; flex-direction: column; gap: 18px">
+<img src="@@paint@@" alt="Freshly repainted two-tone wall, white above grey" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid #6b5a51">
+<span style="font-stretch: 125%; font-weight: 200; font-size: 56px; line-height: 1; letter-spacing: -0.04em">4.0<span style="font-size: 17px; font-weight: 400; letter-spacing: 0; color: #d6cdc4"> / 5</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #f2b544"></span>Worth it, $3,800</span>
+</div>
+<h3 style="margin: 0; font-weight: 500; font-size: 21px; line-height: 1.25; letter-spacing: -0.01em"><a href="@@site@@/renovation/getting-nippon-paint-repaint-moldy-home">Getting Nippon Paint to repaint our mouldy home</a></h3>
+<p style="margin: 0; font-size: 16px; color: #d6cdc4">Worth it for the anti-fungal works and a clean finish, just get your electrician in before the painters.</p>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 18px">
+<img src="@@varlux@@" alt="Ceiling-mounted Varlux laundry rack in the service yard" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid #6b5a51">
+<span style="font-stretch: 125%; font-weight: 200; font-size: 56px; line-height: 1; letter-spacing: -0.04em">4.0<span style="font-size: 17px; font-weight: 400; letter-spacing: 0; color: #d6cdc4"> / 5</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #f2b544"></span>Worth it, $735</span>
+</div>
+<h3 style="margin: 0; font-weight: 500; font-size: 21px; line-height: 1.25; letter-spacing: -0.01em"><a href="@@site@@/honest-reviews/review-varlux-cheap-laundry-rack-system-dry-clothes-automatic-height-adjustment">Varlux automated laundry rack, four years on</a></h3>
+<p style="margin: 0; font-size: 16px; color: #d6cdc4">No regrets buying Varlux, easily one of the better home purchases, and we would never go back.</p>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 18px">
+<img src="@@fan@@" alt="Dark wood-look Taobao ceiling fan seen from below" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid #6b5a51">
+<span style="font-stretch: 125%; font-weight: 200; font-size: 56px; line-height: 1; letter-spacing: -0.04em">2.0<span style="font-size: 17px; font-weight: 400; letter-spacing: 0; color: #d6cdc4"> / 5</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px"><span aria-hidden="true" style="width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 2px solid #efeeea"></span>Regret, about $200</span>
+</div>
+<h3 style="margin: 0; font-weight: 500; font-size: 21px; line-height: 1.25; letter-spacing: -0.01em"><a href="@@site@@/honest-reviews/taobao-ceiling-fan-review-noisy-sucks-but-pretty">Taobao ceiling fan: noisy, but looks pretty</a></h3>
+<p style="margin: 0; font-size: 16px; color: #d6cdc4">Looks stylish but plagued by rattling, loud motor noise, and poor quality control, not worth the $200.</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<section style="padding: 104px 0">
+<div style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 48px; margin-bottom: 56px">
+<h2 style="margin: 0; font-stretch: 125%; font-weight: 250; font-size: clamp(1.9rem, 3.6vw, 3.25rem); line-height: 1.02; letter-spacing: -0.035em">Still living in it</h2>
+<a href="@@site@@/blog" style="text-decoration: underline; text-underline-offset: 5px; font-size: 16px">All 52 posts</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 48px 72px">
+<article style="display: flex; flex-direction: column; gap: 18px">
+<img src="@@hood@@" alt="Slim kitchen hood mounted under a cabinet" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px">
+<span style="font-size: 14px; font-variant-numeric: tabular-nums">24 July 2026, Reviews</span>
+<h3 style="margin: 0; font-stretch: 112%; font-weight: 400; font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.12; letter-spacing: -0.025em"><a href="@@site@@/honest-reviews/kitchen-hood-review-eight-years-later">Eight years later: we barely used our kitchen hood</a></h3>
+<p style="margin: 0; max-width: 46ch">A short follow-up on our kitchen hood after eight years of barely using or cleaning it.</p>
+</article>
+<div style="display: flex; flex-direction: column">
+<a href="@@site@@/general/hdb-wifi-setup-asus-router-deco-mesh" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 22px 0; border-top: 1px solid #b9bbbb">
+<span style="font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 3px">23 Jul 2026</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 500; font-size: 19px; line-height: 1.3">Updated HDB WiFi setup: Asus router and Deco mesh</span><span style="font-size: 14px">General</span></span>
+</a>
+<a href="@@site@@/renovation/getting-nippon-paint-repaint-moldy-home" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 22px 0; border-top: 1px solid #b9bbbb">
+<span style="font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 3px">17 Jan 2026</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 500; font-size: 19px; line-height: 1.3">Getting Nippon Paint to repaint our mouldy home, and what I'd do differently</span><span style="font-size: 14px">Renovation</span></span>
+</a>
+<a href="@@site@@/maintenance/mold-invasion-under-sink" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 22px 0; border-top: 1px solid #b9bbbb">
+<span style="font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 3px">15 Mar 2025</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 500; font-size: 19px; line-height: 1.3">Mould invasion under our sink</span><span style="font-size: 14px">Maintenance</span></span>
+</a>
+<a href="@@site@@/honest-reviews/vinyl-flooring-dirt-hidden-within-gaps" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 22px 0; border-top: 1px solid #b9bbbb">
+<span style="font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 3px">12 Dec 2024</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 500; font-size: 19px; line-height: 1.3">Vinyl flooring: dirt hidden within gaps</span><span style="font-size: 14px">Reviews</span></span>
+</a>
+<a href="@@site@@/maintenance/aircon-servicing-amyth-aircon" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 22px 0; border-top: 1px solid #b9bbbb; border-bottom: 1px solid #b9bbbb">
+<span style="font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 3px">7 Oct 2024</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 500; font-size: 19px; line-height: 1.3">Aircon servicing by Amyth Aircon</span><span style="font-size: 14px">Maintenance</span></span>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #c9cbcb; padding: 88px 0">
+<div style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px)">
+<h2 style="margin: 0 0 48px; font-stretch: 125%; font-weight: 250; font-size: clamp(1.9rem, 3.6vw, 3.25rem); line-height: 1.02; letter-spacing: -0.035em">Five rooms in the archive</h2>
+<nav aria-label="Categories" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 32px 28px">
+<a href="@@site@@/renovation" style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #2b1e18">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><span style="font-stretch: 112%; font-weight: 500; font-size: 21px; letter-spacing: -0.01em">Renovation</span><span style="font-size: 14px; font-variant-numeric: tabular-nums">14 posts</span></span>
+<span style="font-size: 15px; line-height: 1.45">Hacking, screeding, wet works, painting, and the trades who did it.</span>
+</a>
+<a href="@@site@@/honest-reviews" style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #2b1e18">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><span style="font-stretch: 112%; font-weight: 500; font-size: 21px; letter-spacing: -0.01em">Reviews</span><span style="font-size: 14px; font-variant-numeric: tabular-nums">15 posts</span></span>
+<span style="font-size: 15px; line-height: 1.45">No-sponsor verdicts on what we bought and the vendors we hired.</span>
+</a>
+<a href="@@site@@/shopping" style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #2b1e18">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><span style="font-stretch: 112%; font-weight: 500; font-size: 21px; letter-spacing: -0.01em">Shopping</span><span style="font-size: 14px; font-variant-numeric: tabular-nums">10 posts</span></span>
+<span style="font-size: 15px; line-height: 1.45">Where to buy, what to skip, and how not to overpay on Taobao or at IKEA.</span>
+</a>
+<a href="@@site@@/maintenance" style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #2b1e18">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><span style="font-stretch: 112%; font-weight: 500; font-size: 21px; letter-spacing: -0.01em">Maintenance</span><span style="font-size: 14px; font-variant-numeric: tabular-nums">4 posts</span></span>
+<span style="font-size: 15px; line-height: 1.45">Servicing, cleaning, mould, and the small fixes of a lived-in flat.</span>
+</a>
+<a href="@@site@@/general" style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #2b1e18">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><span style="font-stretch: 112%; font-weight: 500; font-size: 21px; letter-spacing: -0.01em">General</span><span style="font-size: 14px; font-variant-numeric: tabular-nums">9 posts</span></span>
+<span style="font-size: 15px; line-height: 1.45">The money calls, the neighbours, and the occasional bowl of noodles.</span>
+</a>
+</nav>
+</div>
+</section>
+
+<footer class="s-dark" style="background: #2b1e18; color: #efeeea; padding: 64px 0">
+<div style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 64px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 420px">
+<span style="font-stretch: 125%; font-weight: 250; font-size: 40px; line-height: 1; letter-spacing: -0.04em">BTOnomics</span>
+<span style="font-size: 15px; color: #d6cdc4">A Singapore couple's honest HDB renovation diary, since 2018. Nothing here is sponsored.</span>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px">
+<a href="@@site@@/blog">All posts</a>
+<a href="@@site@@/tag/Guide">Guides</a>
+<a href="@@site@@/verdicts">Verdicts</a>
+<a href="@@site@@/about-us">About us</a>
+<a href="@@site@@/search">Search</a>
+</nav>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startAt":{"editor":"range","default":50,"min":0,"max":100,"step":1,"unit":"%"},"$preview":{"width":1360,"height":5100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const pos = s.pos != null ? s.pos : (this.props.startAt != null ? this.props.startAt : 50);
+    return {
+      pos: pos,
+      left: pos + '%',
+      clip: 'inset(0 0 0 ' + pos + '%)',
+      onPos: (e) => this.setState({ pos: Number(e.target.value) })
+    };
+  }
+}
+</script>
+</body>
+</html>

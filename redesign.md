@@ -1,5 +1,8 @@
 # BTOnomics Redesign — "Bright & Friendly, but Ours" (direction V3)
 
+> **Superseded, December 2026.** The site is moving to the two-tone wall direction: see
+> `design/landing-a-handover.md` and the Styling section of `CLAUDE.md`. Kept for history.
+
 Living plan of record for the current redesign. Source of truth for tokens is
 `src/styles/global.css`; this doc captures intent, decisions, and remaining work.
 

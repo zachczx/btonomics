@@ -7,10 +7,9 @@ import { ClientRouter } from 'astro:transitions'
 interface Props {
     title: string
     description: string
-    fullBleed?: boolean
 }
 
-const { title, description, fullBleed = false } = Astro.props
+const { title, description } = Astro.props
 ---
 
 <!doctype html>
@@ -24,7 +23,8 @@ const { title, description, fullBleed = false } = Astro.props
             defer
             src="https://u.btonomics.com/x.js"
             data-domains="btonomics.com,www.btonomics.com"
-            data-website-id="780e1d44-7efe-46d7-95bb-e1fe18d435fe"></script>
+            data-website-id="780e1d44-7efe-46d7-95bb-e1fe18d435fe"
+        ></script>
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="sitemap" href="/sitemap-index.xml" />
@@ -32,20 +32,11 @@ const { title, description, fullBleed = false } = Astro.props
         <title>{title} | BTOnomics</title>
         <ClientRouter />
     </head>
-    <body class="bg-base-200 font-body">
+    <body class="on-plaster font-body text-[17px] leading-[1.55]">
         <Navbar />
-        <slot name="hero" />
-        {
-            fullBleed ? (
-                <slot />
-            ) : (
-                <div class="grid justify-items-center">
-                    <div class="w-full p-4 md:max-w-(--breakpoint-2xl) lg:p-8">
-                        <slot />
-                    </div>
-                </div>
-            )
-        }
+        <main>
+            <slot />
+        </main>
         <Footer />
     </body>
 </html>

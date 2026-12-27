@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { getPostUrl } from '../lib/utils'
+import FormattedDate from './FormattedDate.astro'
+
+// One numbered step of the renovation. Goes inside an <ol>.
+interface Props {
+    post: CollectionEntry<'blog'>
+    label: string
+    number: number
+}
+const { post, label, number } = Astro.props
+---
+
+<li class="border-rule border-t">
+    <a
+        href={getPostUrl(post)}
+        class="hover:text-link-hover grid grid-cols-[2rem_minmax(0,1fr)_auto] items-baseline gap-4 py-4 transition-colors sm:grid-cols-[52px_minmax(0,1fr)_auto]"
+    >
+        <span class="type-numeral text-[30px]">{number}</span>
+        <span class="text-[19px] leading-[1.3] font-medium">{label}</span>
+        <FormattedDate
+            date={post.data.pubDate}
+            format="MMM YYYY"
+            class="text-sm whitespace-nowrap"
+        />
+    </a>
+</li>

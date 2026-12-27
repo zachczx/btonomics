@@ -1,0 +1,40 @@
+---
+import { getMoodMeta } from '../lib/post-semantics'
+
+// The verdict marker. The three differ in shape, not only colour: a lit dot for Worth it,
+// a hollow ring for Regret, and a dot split like the two-tone wall for Lesson.
+interface Props {
+    mood?: string
+    /** text after the label, e.g. the cost */
+    suffix?: string
+    /** replaces the label altogether */
+    text?: string
+    class?: string
+}
+const { mood, suffix, text: override, class: className } = Astro.props
+const meta = getMoodMeta(mood)
+const shapes: Record<string, string> = {
+    positive: 'bg-lamp border-mark-edge',
+    negative: 'border-current border-2',
+    neutral: 'border-current mark-split',
+}
+const text = override ?? [meta?.label, suffix].filter(Boolean).join(', ')
+---
+
+{text && (
+    <span class:list={['inline-flex items-baseline gap-2', className]}>
+        {meta && mood && (
+            <span
+                class:list={['h-2.5 w-2.5 shrink-0 rounded-full border', shapes[mood]]}
+                aria-hidden="true"
+            />
+        )}
+        {text}
+    </span>
+)}
+
+<style>
+    .mark-split {
+        background: linear-gradient(to bottom, transparent 50%, currentColor 50%);
+    }
+</style>

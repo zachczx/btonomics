@@ -31,13 +31,13 @@ Frontmatter schema (Zod, in `content.config.ts`):
 - Optional presentation fields: `image`, `coverImagePosition` (`top`, `center`, or `bottom`), `tags` (string[]), `slug`, `mood`, and `updated` (date).
 - Optional review fields: `verdict`, `recommend` (`yes`, `no`, or `maybe`), `rating` (0–5), `cost`, `pros` (string[]), and `cons` (string[]).
 
-Although `slug` is optional in the schema for migrated content compatibility, the post route uses it as `[id]`; new posts must set it to the post directory name. Current `mood` values are `positive`, `negative`, and `neutral`: they render as Win/Fail/Lesson treatments, and all three are available in mood filters. Homepage featured picks still select positive and negative posts.
+Although `slug` is optional in the schema for migrated content compatibility, the post route uses it as `[id]`; new posts must set it to the post directory name. Current `mood` values are `positive`, `negative`, and `neutral`: they render as Worth it/Regret/Lesson everywhere (labels live in `MOOD_META`), and all three are available in mood filters.
 
 ### The category system (one axis)
 
 There is **one** browse axis: the `category` string in each post's frontmatter — one of `"Renovation"`, `"Honest Reviews"`, `"Shopping"`, `"Maintenance"`, `"General"`. These mirror the on-disk folders (`renovation/`, `honestReviews/`, etc.). A post's **canonical URL is built from its category**: `getCategorySlug(entry.data.category)` resolves it to a slug, so posts live at `/renovation/<slug>`, `/honest-reviews/<slug>`, etc.
 
-`src/data/categories.ts` is the single source of truth for those 5 categories — each entry has `slug`, display `name` (e.g. "Honest Reviews" shows as **Reviews**), SEO `metaTitle`, canonical `category` (the frontmatter value), a `description`, and a paint-chip `swatch` colour (rendered via `src/components/CategorySwatch.astro`; the old emoji icons + soft-tint tiles were dropped as too generic). It drives the navbar **Browse** dropdown, the homepage "Browse by category" cards, the footer, and `src/pages/[category]/index.astro` (which `getStaticPaths`-emits exactly these 5 slugs and filters by `getCategorySlug(data.category) === slug`). `getCategorySlug()` and `getCategoryBySlug()` live in `src/lib/utils.ts` / `categories.ts`.
+`src/data/categories.ts` is the single source of truth for those 5 categories — each entry has `slug`, display `name` (e.g. "Honest Reviews" shows as **Reviews**), SEO `metaTitle`, canonical `category` (the frontmatter value), and a `description`. It drives the header links, `src/components/CategoryColumns.astro`, the sections of `/blog`, and `src/pages/[category]/index.astro` (which `getStaticPaths`-emits exactly these 5 slugs and filters by `getCategorySlug(data.category) === slug`). `getCategorySlug()` and `getCategoryBySlug()` live in `src/lib/utils.ts` / `categories.ts`.
 
 > Historical note: there used to be a second, tag-driven set of "topical" categories (`painting-walls`, `flooring`, …). It was retired — the tag→category mappings were typo-ridden and left 30% of posts uncovered. See `redesign.md`.
 
@@ -45,14 +45,15 @@ There is **one** browse axis: the `category` string in each post's frontmatter �
 
 ### Routes
 
-- `/` (`pages/index.astro`) — hero, Win/Fail cards (by `mood`), latest 6 posts, Browse-by-category cards (counts by `category`), "See all verdicts" link.
-- `/[category]/` — one of the 5 category listings; paint-chip identity header, count, breadcrumb, sortable post grid (`<PostGrid>`), "keep browsing" switcher.
+- `/` (`pages/index.astro`) — hero with the render/photo `<CompareSlider>`, guides (eight numbered steps plus two short lists), three verdicts, latest 6 posts, category columns. The guides and verdicts are hand-picked in `src/data/homepage.ts`; `resolvePicks()` fails the build if a slug there no longer exists.
+- `/guides` — the main way into the site: the numbered renovation steps, then every post tagged `Guide` (case-sensitive) in a sortable `<PostGrid>`.
+- `/[category]/` — one of the 5 category listings: page header, sortable `<PostGrid>`, then the other categories.
 - `/[category]/[id]` — a post; `id` is the post `slug`. Renders MDX `<Content />` inside `<Prose>` with a sticky `<TableOfContents>` (plus a collapsible mobile TOC) built from `render()` headings, a byline read-time estimate, and a "Keep reading" related-posts grid (`getRelatedPosts`).
-- `/verdicts` — cross-category hub of every post carrying review data (`verdict`, `recommend`, `rating`, `cost`, `pros`, or `cons`); `<PostGrid>` with sort + All/Wins/Lessons/Fails filter, defaulting to highest-rated.
+- `/verdicts` — cross-category hub of every post carrying review data (`verdict`, `recommend`, `rating`, `cost`, `pros`, or `cons`); `<PostGrid>` with sort + All/Worth it/Lessons/Regrets filter, defaulting to highest-rated, shown as verdict cards.
 - `/tag/[tag]` — posts for a tag, with a "often appears with" related-tags row (`getRelatedTags`).
 - `/blog`, `/about-us`, `/search`.
 
-Post-sorting, tag, category, and related-post helpers live in `src/lib/utils.ts` (`CleanAndSort`, `FilterCleanSort`, `GetUniqueTags`, `getRelatedTags`, `getCategorySlug`, `getRelatedPosts`). Mood and review presentation lives in `src/lib/post-semantics.ts` (`MOOD_META`, `MOOD_FILTERS`, `RECOMMENDATION_META`, `hasReviewData`, `isReviewPost`). `CleanAndSort()` mutates each loaded entry's `data.category` from its canonical display value to the URL slug before sorting newest-first; code consuming its result must account for that. `src/components/PostGrid.astro` is the client-enhanced grid (sort Newest/Oldest/Highest-rated + optional All/Wins/Lessons/Fails mood filter); it re-inits on `astro:page-load` and reads `data-date`/`-rating`/`-mood` off each `PostCard`. Cost is deliberately not a sort key — the field is free-text and non-comparable.
+Post-sorting, tag, category, and related-post helpers live in `src/lib/utils.ts` (`CleanAndSort`, `FilterCleanSort`, `GetUniqueTags`, `getRelatedTags`, `getCategorySlug`, `getPostUrl`, `getRelatedPosts`). Counts quoted in copy (posts, guides, verdicts, years) come from `getSiteStats()` in `src/lib/site-stats.ts`; never type them. Mood and review presentation lives in `src/lib/post-semantics.ts` (`MOOD_META`, `MOOD_FILTERS`, `RECOMMENDATION_META`, `hasReviewData`, `isReviewPost`). `CleanAndSort()` mutates each loaded entry's `data.category` from its canonical display value to the URL slug before sorting newest-first; code consuming its result must account for that. `src/components/PostGrid.astro` is the client-enhanced grid (sort Newest/Oldest/Highest-rated + optional All/Worth it/Lessons/Regrets mood filter); it re-inits on `astro:page-load` and reads `data-date`/`-rating`/`-mood` off each `PostCard`. Cost is deliberately not a sort key — the field is free-text and non-comparable.
 
 ### Search (Pagefind)
 
@@ -60,9 +61,17 @@ Search uses **astro-pagefind**. The index is generated only during `pnpm build`,
 
 ### Styling
 
-**Tailwind CSS v4** via the Vite plugin — there is **no `tailwind.config.js`**. All config lives in `src/styles/global.css` using `@import 'tailwindcss'`, `@plugin`, and `@theme`. **daisyUI v5** provides components; the active theme is the custom `hometheme` defined inline in `global.css` (`Layout.astro` sets `data-theme="hometheme"`). The current direction is **"bright & friendly, but ours"** (V3) — see `redesign.md` at the repo root for the full plan of record.
+**Tailwind CSS v4** via the Vite plugin — there is **no `tailwind.config.js`**. All config lives in `src/styles/global.css` using `@import 'tailwindcss'`, `@plugin`, and `@theme`. **daisyUI v5** provides components; the active theme is the custom `hometheme` defined inline in `global.css` (`Layout.astro` sets `data-theme="hometheme"`). The current direction is the **two-tone wall** (December 2026), taken from the flat's own white-over-grey walls. The brief is `design/landing-a-handover.md`; `redesign.md` describes the previous direction and is superseded.
 
-Palette: **coral** `#ff5a45` (primary), **teal** `#0e9aa0` (secondary), **marigold** `#ffb22e` (accent), **ink** `#1b1714` (neutral — the workhorse for primary buttons and the footer, _not_ coral), on white / **paper** `#fff6ec` (base-200). Win = teal (`success`), Fail = coral (`error`). Custom `@theme` colors (`paper`, `ink`, `softcoral`, `softteal`, `softmarigold`, `blueprint`) generate utilities like `bg-paper`, `text-ink`, `bg-softteal`. Fonts: **Bricolage Grotesque** (headings, `--font-heading`) + **Hanken Grotesk** (body, `--font-body`), self-hosted via `@fontsource-variable`. Signature utilities in `global.css`: `eyebrow` (uppercase Hanken labels), `ledger` (`tabular-nums` for costs/counts — no mono font), `marker` (marigold highlight swipe, use once per view), `blueprint` (faint HDB graph-paper grid). The brand's distinctive bits are the **Before → After** hero pairing, the blueprint grid, the coral paint-chip mark, and ink-as-workhorse — keep boldness spent there and everything else quiet (no gradient blobs, emoji sprinkle, or uniform pillowy shadows).
+**The motif.** A hard-edged split, plaster above and grey below, never blended. Pages are stacked full-bleed bands that read as upper wall, lower wall, floor: a `<PageHeader>` on plaster, content on grey, the walnut footer. Nothing should compete with it: no gradients, shadows, bordered cards, or extra accent colours.
+
+**Bands and colour.** Put `on-plaster`, `on-eclipse` or `on-walnut` on a section and a `shell` (the 1240px column) inside it. Each band sets its ground, its text and the colours that depend on them, so components use `border-rule`, `text-muted`, `hover:text-link-hover` and never need to know where they sit. Raw colours: `plaster` `#efeeea`, `eclipse` `#c9cbcb`, `walnut` `#2b1e18`, `lamp` `#f2b544` (marks, and hover text on walnut; never text on a light ground). Images have a 4px radius and `pill` buttons are fully round; nothing else is rounded. Standalone links use `link-line`.
+
+**Type.** One family, **Figtree** variable (weights 300 to 900, no width axis), self-hosted via `@fontsource-variable/figtree`. Display text is large and light; weight goes up as size comes down. Use the role utilities: `type-hero`, `type-page`, `type-article` (post titles), `type-section`, `type-feature`, `type-subhead`, `type-numeral`. No uppercase labels, eyebrows or monospace.
+
+**Shared pieces.** `PostGrid` lists posts as `PostCard`, or as `VerdictCard` (rating first) with `card="verdict"`; `PostRow` is the text-only row; `MoodMark` draws the verdict marker, whose three shapes differ as well as their colours; `ReviewSummary` is the walnut verdict panel in a review; `Prose` styles MDX. Dates are absolute because the site is static. daisyUI is only used for the mobile menu's dropdown.
+
+**Whitespace.** `astro.config.mjs` sets `compressHTML: true` on purpose. Astro 7's default (`'jsx'`) drops line breaks next to elements, so `<strong>{n}</strong>` followed by text on the next line would render with no space.
 
 ### Icons
 

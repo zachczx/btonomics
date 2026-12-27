@@ -5,3 +5,6 @@ yarn.lock
 
 # Historical planning notes are not shipped with the site
 redesign.md
+
+# Design handover reference files (mockup source, not site code)
+design/

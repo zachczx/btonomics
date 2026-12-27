@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content'
+import { categories } from '../data/categories'
+import { getCategorySlug } from '../lib/utils'
+
+interface Props {
+    /** slug to leave out, when already on that category's page */
+    exclude?: string
+}
+const { exclude } = Astro.props
+const posts = await getCollection('blog')
+const shown = categories
+    .filter((cat) => cat.slug !== exclude)
+    .map((cat) => ({
+        ...cat,
+        count: posts.filter((p) => getCategorySlug(p.data.category) === cat.slug).length,
+    }))
+---
+
+<nav
+    class:list={[
+        'grid gap-x-7 gap-y-8 sm:grid-cols-2',
+        shown.length > 4 ? 'md:grid-cols-3 lg:grid-cols-5' : 'lg:grid-cols-4',
+    ]}
+    aria-label="Categories"
+>
+    {shown.map((cat) => (
+        <a
+            href={`/${cat.slug}`}
+            class="border-walnut hover:text-link-hover border-t pt-4 transition-colors"
+        >
+            <span class="flex items-baseline justify-between gap-3">
+                <span class="type-subhead">{cat.name}</span>
+                <span class="text-sm whitespace-nowrap tabular-nums">
+                    {cat.count} {cat.count === 1 ? 'post' : 'posts'}
+                </span>
+            </span>
+            <span class="mt-2.5 block text-[15px] leading-[1.45]">{cat.description}</span>
+        </a>
+    ))}
+</nav>
