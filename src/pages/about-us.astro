@@ -54,8 +54,12 @@ import { Picture } from 'astro:assets'
                 src={floorPlan}
                 formats={['avif', 'webp']}
                 alt="Floor plan of our 4-room flat"
-                width={700}
+                widths={[700, 878]}
+                sizes="(min-width: 1590px) 500px, (min-width: 1240px) 336px, 90vw"
                 class="w-full rounded"
+                pictureAttributes={{
+                    class: 'w-full min-[1590px]:max-w-[500px] min-[1590px]:justify-self-end',
+                }}
             />
         </div>
     </section>
@@ -88,8 +92,12 @@ import { Picture } from 'astro:assets'
                 src={aboutPic}
                 formats={['avif', 'webp']}
                 alt="That's us"
-                width={700}
+                widths={[700, 1000]}
+                sizes="(min-width: 1590px) 500px, (min-width: 1240px) 336px, 90vw"
                 class="w-full rounded"
+                pictureAttributes={{
+                    class: 'w-full min-[1590px]:max-w-[500px] min-[1590px]:justify-self-end',
+                }}
             />
         </div>
     </section>

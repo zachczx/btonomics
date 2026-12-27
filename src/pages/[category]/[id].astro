@@ -77,7 +77,8 @@ const relatedPosts = getRelatedPosts(await getCollection('blog'), entry, 3)
             </div>
         </header>
 
-        <div class="mt-10 grid gap-x-18 lg:mt-14 lg:grid-cols-[minmax(0,44rem)_minmax(0,17rem)] lg:justify-between">
+        {/* capped so the contents list stays near the article on wide screens */}
+        <div class="mt-10 grid max-w-[1112px] gap-x-18 lg:mt-14 lg:grid-cols-[minmax(0,44rem)_minmax(0,17rem)] lg:justify-between">
             <div class="min-w-0">
                 {d.image && (
                     <Image

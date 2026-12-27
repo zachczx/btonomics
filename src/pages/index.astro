@@ -134,8 +134,8 @@ const categoryName = (slug: string) => getCategoryBySlug(slug)?.name ?? slug
                         <Image
                             src={feature.data.image}
                             alt=""
-                            widths={[400, 576, 1040]}
-                            sizes="(min-width: 1240px) 520px, (min-width: 1024px) 42vw, 90vw"
+                            widths={[400, 576, 1040, 1360]}
+                            sizes="(min-width: 2000px) 680px, (min-width: 1590px) calc(39vw - 100px), (min-width: 1240px) 520px, (min-width: 1024px) 42vw, 90vw"
                             class="aspect-16/10 w-full rounded object-cover"
                         />
                     )}

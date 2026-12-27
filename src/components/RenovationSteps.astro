@@ -19,14 +19,15 @@ const isFirst = (index: number) => (index === 0 ? '' : undefined)
         (see the script) is always clear of it; the grey ground hides rows passing beneath. */}
     <figure class="bg-eclipse top-0 z-10 pt-3 pb-4 max-lg:[@media(min-height:480px)]:group-data-ready/steps:sticky lg:p-0">
         <div class="bg-rule grid overflow-hidden rounded">
-            {/* lg sizes allow for the square crop: a 16:9 photo is drawn 1.8 times as wide */}
+            {/* lg sizes allow for the square crop: a 16:9 photo is drawn 1.8 times as wide. On wide
+                screens the box only grows sideways, because these photos are 1024px wide. */}
             {steps.map(({ photo, alt, position }, index) => (
                 <Image
                     src={photo}
                     alt={alt}
                     widths={[400, 576, 768, 1024]}
                     sizes="(min-width: 1024px) 925px, 90vw"
-                    class="frame aspect-16/10 max-h-[36svh] w-full object-cover lg:aspect-square lg:max-h-none"
+                    class="frame aspect-16/10 max-h-[36svh] w-full object-cover lg:aspect-square lg:max-h-none min-[1590px]:aspect-auto min-[1590px]:h-130"
                     style={position && `object-position: ${position}`}
                     data-frame={index + 1}
                     data-current={isFirst(index)}
