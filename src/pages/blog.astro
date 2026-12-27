@@ -33,24 +33,22 @@ const sortedCategories = Object.keys(postsByCategory).sort()
     </div>
 
     <div class="space-y-16">
-        {
-            sortedCategories.map((category) => (
-                <section>
-                    <div class="border-base-300 mb-6 flex items-baseline justify-between border-b pb-3">
-                        <h2 class="text-base-content font-heading text-2xl font-bold capitalize md:text-3xl">
-                            {category.replace(/-/g, ' ')}
-                        </h2>
-                        <span class="ledger text-base-content/45 text-xs">
-                            {postsByCategory[category].length}
-                        </span>
-                    </div>
-                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                        {postsByCategory[category].map((post) => (
-                            <PostCard post={post} />
-                        ))}
-                    </div>
-                </section>
-            ))
-        }
+        {sortedCategories.map((category) => (
+            <section>
+                <div class="border-base-300 mb-6 flex items-baseline justify-between border-b pb-3">
+                    <h2 class="text-base-content font-heading text-2xl font-bold capitalize md:text-3xl">
+                        {category.replace(/-/g, ' ')}
+                    </h2>
+                    <span class="ledger text-base-content/45 text-xs">
+                        {postsByCategory[category].length}
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {postsByCategory[category].map((post) => (
+                        <PostCard post={post} />
+                    ))}
+                </div>
+            </section>
+        ))}
     </div>
 </Layout>

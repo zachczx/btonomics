@@ -47,118 +47,100 @@ const hasReview = isReviewPost(entry)
             <!-- Header (single reading measure) -->
             <div class="mx-auto max-w-[44rem]">
                 <nav class="text-base-content/70 mb-6 text-sm">
-                    <a href="/" class="hover:text-primary transition-colors">Home</a>
+                    <a href="/" class="hover:text-primary transition-colors">
+                        Home
+                    </a>
                     <span class="mx-2 opacity-40">/</span>
                     <a href={`/${categorySlug}`} class="hover:text-primary transition-colors">
                         {categoryName}
                     </a>
                 </nav>
 
-                {
-                    mood && (
-                        <span
-                            class={`eyebrow mb-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.65rem] ${mood.badgeClass}`}
-                        >
-                            {mood.articleLabel}
-                        </span>
-                    )
-                }
+                {mood && (
+                    <span
+                        class={`eyebrow mb-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.65rem] ${mood.badgeClass}`}
+                    >
+                        {mood.articleLabel}
+                    </span>
+                )}
 
-                <h1
-                    class="text-base-content font-heading text-4xl leading-[1.08] font-extrabold md:text-5xl"
-                >
+                <h1 class="text-base-content font-heading text-4xl leading-[1.08] font-extrabold md:text-5xl">
                     {d.title}
                 </h1>
 
-                {
-                    d.description && (
-                        <p class="text-base-content/65 mt-4 text-lg leading-relaxed">
-                            {d.description}
-                        </p>
-                    )
-                }
+                {d.description && (
+                    <p class="text-base-content/65 mt-4 text-lg leading-relaxed">{d.description}</p>
+                )}
 
-                <div
-                    class="text-base-content/55 ledger mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs"
-                >
+                <div class="text-base-content/55 ledger mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                     <span>By {d.author}</span>
                     <span class="opacity-40">/</span>
                     <FormattedDate date={d.pubDate} />
                     <span class="opacity-40">/</span>
                     <span>{readingTime} min read</span>
-                    {
-                        d.updated && (
-                            <>
-                                <span class="opacity-40">/</span>
-                                <span>
-                                    updated <FormattedDate date={d.updated} mode="update" />
-                                </span>
-                            </>
-                        )
-                    }
+                    {d.updated && (
+                        <>
+                            <span class="opacity-40">/</span>
+                            <span>
+                                updated <FormattedDate date={d.updated} mode="update" />
+                            </span>
+                        </>
+                    )}
                 </div>
 
-                {
-                    d.tags && d.tags.length > 0 && (
-                        <div class="mt-5 flex flex-wrap gap-2">
-                            {d.tags.map((tag) => (
-                                <a
-                                    href={`/tag/${tag}`}
-                                    class="border-base-300 text-base-content/70 hover:border-secondary hover:text-secondary rounded-full border px-3 py-1 text-xs transition-colors"
-                                >
-                                    {tag}
-                                </a>
-                            ))}
-                        </div>
-                    )
-                }
+                {d.tags && d.tags.length > 0 && (
+                    <div class="mt-5 flex flex-wrap gap-2">
+                        {d.tags.map((tag) => (
+                            <a
+                                href={`/tag/${tag}`}
+                                class="border-base-300 text-base-content/70 hover:border-secondary hover:text-secondary rounded-full border px-3 py-1 text-xs transition-colors"
+                            >
+                                {tag}
+                            </a>
+                        ))}
+                    </div>
+                )}
             </div>
 
             <!-- Cover image (breaks wider than the text column) -->
-            {
-                d.image && (
-                    <figure class="mx-auto mt-8 mb-4 max-w-[56rem]">
-                        <Image
-                            src={d.image}
-                            alt={d.title}
-                            width={1100}
-                            class="max-h-[30rem] w-full rounded-lg object-cover"
-                            style={`object-position: ${d.coverImagePosition ?? 'center'};`}
-                        />
-                    </figure>
-                )
-            }
+            {d.image && (
+                <figure class="mx-auto mt-8 mb-4 max-w-[56rem]">
+                    <Image
+                        src={d.image}
+                        alt={d.title}
+                        width={1100}
+                        class="max-h-[30rem] w-full rounded-lg object-cover"
+                        style={`object-position: ${d.coverImagePosition ?? 'center'};`}
+                    />
+                </figure>
+            )}
 
             <!-- Verdict receipt + body (single measure) -->
             <div class="mx-auto max-w-[44rem]">
-                {
-                    headings.length > 1 && (
-                        <details class="group border-base-300 bg-base-200/40 mb-8 rounded-lg border lg:hidden">
-                            <summary class="eyebrow text-base-content/60 flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-[0.7rem] [&::-webkit-details-marker]:hidden">
-                                On this page
-                                <ExpandIcon
-                                    class="opacity-50 transition-transform group-open:rotate-180"
-                                    aria-hidden="true"
-                                />
-                            </summary>
-                            <div class="px-3 pb-3">
-                                <TableOfContents headings={headings} />
-                            </div>
-                        </details>
-                    )
-                }
-                {
-                    hasReview && (
-                        <ReviewSummary
-                            verdict={d.verdict}
-                            recommend={d.recommend}
-                            rating={d.rating}
-                            cost={d.cost}
-                            pros={d.pros}
-                            cons={d.cons}
-                        />
-                    )
-                }
+                {headings.length > 1 && (
+                    <details class="group border-base-300 bg-base-200/40 mb-8 rounded-lg border lg:hidden">
+                        <summary class="eyebrow text-base-content/60 flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-[0.7rem] [&::-webkit-details-marker]:hidden">
+                            On this page
+                            <ExpandIcon
+                                class="opacity-50 transition-transform group-open:rotate-180"
+                                aria-hidden="true"
+                            />
+                        </summary>
+                        <div class="px-3 pb-3">
+                            <TableOfContents headings={headings} />
+                        </div>
+                    </details>
+                )}
+                {hasReview && (
+                    <ReviewSummary
+                        verdict={d.verdict}
+                        recommend={d.recommend}
+                        rating={d.rating}
+                        cost={d.cost}
+                        pros={d.pros}
+                        cons={d.cons}
+                    />
+                )}
 
                 {!hasReview && <div class="border-base-300 mt-8 mb-2 border-t" />}
 
@@ -175,22 +157,20 @@ const hasReview = isReviewPost(entry)
             </div>
 
             <!-- Keep reading -->
-            {
-                relatedPosts.length > 0 && (
-                    <div class="mx-auto mt-16 max-w-[56rem]">
-                        <SectionHeading
-                            title="More from the diary"
-                            note={`${relatedPosts.length} more posts`}
-                            class="mb-6"
-                        />
-                        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                            {relatedPosts.map((p) => (
-                                <PostCard post={p} />
-                            ))}
-                        </div>
+            {relatedPosts.length > 0 && (
+                <div class="mx-auto mt-16 max-w-[56rem]">
+                    <SectionHeading
+                        title="More from the diary"
+                        note={`${relatedPosts.length} more posts`}
+                        class="mb-6"
+                    />
+                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {relatedPosts.map((p) => (
+                            <PostCard post={p} />
+                        ))}
                     </div>
-                )
-            }
+                </div>
+            )}
         </main>
 
         <aside class="hidden shrink-0 lg:block lg:w-72">

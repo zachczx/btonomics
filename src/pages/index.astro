@@ -63,17 +63,10 @@ const categorySpanClasses = [
 >
     <!-- ============ HERO, before / after ============ -->
     <section class="bg-paper relative overflow-hidden">
-        <div
-            class="blueprint pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)] opacity-30"
-        >
-        </div>
-        <div
-            class="relative container mx-auto grid items-center gap-12 px-4 py-16 md:py-20 lg:grid-cols-2"
-        >
+        <div class="blueprint pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)] opacity-30"></div>
+        <div class="relative container mx-auto grid items-center gap-12 px-4 py-16 md:py-20 lg:grid-cols-2">
             <div>
-                <span
-                    class="eyebrow border-ink/10 bg-base-100 text-wintext inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 text-[0.66rem]"
-                >
+                <span class="eyebrow border-ink/10 bg-base-100 text-wintext inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 text-[0.66rem]">
                     4-room HDB · since {startYear}
                 </span>
                 <h1 class="text-ink mt-5 text-5xl leading-[1.0] font-extrabold md:text-6xl">
@@ -87,13 +80,15 @@ const categorySpanClasses = [
                     <a
                         href="/blog"
                         class="bg-neutral text-neutral-content rounded-full px-6 py-3 font-semibold transition-transform hover:-translate-y-0.5"
-                        >Read the latest</a
                     >
+                        Read the latest
+                    </a>
                     <a
                         href="/renovation/our-clean-bto-home-design"
                         class="border-ink/15 text-ink hover:border-ink/40 rounded-full border-2 px-6 py-3 font-semibold transition-colors"
-                        >See our home</a
                     >
+                        See our home
+                    </a>
                 </div>
             </div>
 
@@ -101,9 +96,7 @@ const categorySpanClasses = [
             <div class="relative mx-auto w-full max-w-lg">
                 <div class="grid grid-cols-2 gap-3 sm:gap-4">
                     <figure class="relative">
-                        <div
-                            class="border-ink/10 bg-base-100 aspect-4/5 overflow-hidden rounded-2xl border-2"
-                        >
+                        <div class="border-ink/10 bg-base-100 aspect-4/5 overflow-hidden rounded-2xl border-2">
                             <Image
                                 src={vision}
                                 alt="The original 3D design concept"
@@ -113,15 +106,12 @@ const categorySpanClasses = [
                                 loading="eager"
                             />
                         </div>
-                        <span
-                            class="eyebrow bg-neutral/90 text-neutral-content absolute top-3 left-3 rounded-full px-2.5 py-1 text-[0.55rem]"
-                            >Before / the plan</span
-                        >
+                        <span class="eyebrow bg-neutral/90 text-neutral-content absolute top-3 left-3 rounded-full px-2.5 py-1 text-[0.55rem]">
+                            Before / the plan
+                        </span>
                     </figure>
                     <figure class="relative">
-                        <div
-                            class="border-ink/10 bg-base-100 aspect-4/5 overflow-hidden rounded-2xl border-2"
-                        >
+                        <div class="border-ink/10 bg-base-100 aspect-4/5 overflow-hidden rounded-2xl border-2">
                             <Image
                                 src={reality}
                                 alt="Our finished living and dining room"
@@ -131,10 +121,9 @@ const categorySpanClasses = [
                                 loading="eager"
                             />
                         </div>
-                        <span
-                            class="eyebrow bg-secondary text-secondary-content absolute top-3 left-3 rounded-full px-2.5 py-1 text-[0.55rem]"
-                            >After / the reality</span
-                        >
+                        <span class="eyebrow bg-secondary text-secondary-content absolute top-3 left-3 rounded-full px-2.5 py-1 text-[0.55rem]">
+                            After / the reality
+                        </span>
                     </figure>
                 </div>
                 <div
@@ -152,21 +141,26 @@ const categorySpanClasses = [
 
     <!-- ============ RECEIPTS, warm by-the-numbers strip ============ -->
     <section class="bg-paper border-base-300 border-y">
-        <div
-            class="container mx-auto flex flex-wrap items-baseline justify-center gap-x-5 gap-y-1.5 px-4 py-5 text-sm sm:gap-x-8"
-        >
+        <div class="container mx-auto flex flex-wrap items-baseline justify-center gap-x-5 gap-y-1.5 px-4 py-5 text-sm sm:gap-x-8">
             <span class="ledger text-ink/70">
                 <strong class="text-ink text-lg font-extrabold">{postCount}</strong> posts
             </span>
-            <span class="text-ink/20" aria-hidden="true">/</span>
+            <span class="text-ink/20" aria-hidden="true">
+                /
+            </span>
             <span class="ledger text-ink/70">
                 <strong class="text-ink text-lg font-extrabold">{yearsDocumented}</strong> years
             </span>
-            <span class="text-ink/20" aria-hidden="true">/</span>
-            <span class="ledger text-ink/70">
-                <strong class="text-ink text-lg font-extrabold">{reviewCount}</strong> honest verdicts
+            <span class="text-ink/20" aria-hidden="true">
+                /
             </span>
-            <span class="text-ink/20" aria-hidden="true">/</span>
+            <span class="ledger text-ink/70">
+                <strong class="text-ink text-lg font-extrabold">{reviewCount}</strong> honest
+                verdicts
+            </span>
+            <span class="text-ink/20" aria-hidden="true">
+                /
+            </span>
             <span class="ledger text-ink/70">
                 <strong class="text-wintext text-lg font-extrabold">{winCount}</strong> wins /
                 <strong class="text-ink text-lg font-extrabold">{lessonCount}</strong> lessons /
@@ -176,141 +170,139 @@ const categorySpanClasses = [
     </section>
 
     <!-- ============ THE HONEST TRUTH ============ -->
-    {
-        (regretPost || worthItPost) && (
-            <section class="bg-base-100 py-16 md:py-20">
-                <div class="container mx-auto px-4">
-                    <SectionHeading
-                        title="The honest truth"
-                        note={`${reviewCount} verdicts on record`}
-                        action={{ href: '/verdicts', label: 'See all verdicts' }}
-                        class="mb-9"
-                    />
-                    <div class="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
-                        {regretPost && (
-                            <a
-                                href={`/${regretPost.data.category}/${regretPost.data.slug}`}
-                                class="group block"
-                            >
-                                <div class="border-error/25 bg-base-100 hover:border-error h-full overflow-hidden rounded-lg border-2 transition-colors duration-200">
-                                    {regretPost.data.image && (
-                                        <div class="bg-base-200 aspect-video overflow-hidden">
-                                            <Image
-                                                src={regretPost.data.image}
-                                                alt={regretPost.data.title}
-                                                width={600}
-                                                height={338}
-                                                class="h-full w-full object-cover"
-                                            />
-                                        </div>
-                                    )}
-                                    <div class="p-5">
-                                        {regretMood && (
+    {(regretPost || worthItPost) && (
+        <section class="bg-base-100 py-16 md:py-20">
+            <div class="container mx-auto px-4">
+                <SectionHeading
+                    title="The honest truth"
+                    note={`${reviewCount} verdicts on record`}
+                    action={{ href: '/verdicts', label: 'See all verdicts' }}
+                    class="mb-9"
+                />
+                <div class="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
+                    {regretPost && (
+                        <a
+                            href={`/${regretPost.data.category}/${regretPost.data.slug}`}
+                            class="group block"
+                        >
+                            <div class="border-error/25 bg-base-100 hover:border-error h-full overflow-hidden rounded-lg border-2 transition-colors duration-200">
+                                {regretPost.data.image && (
+                                    <div class="bg-base-200 aspect-video overflow-hidden">
+                                        <Image
+                                            src={regretPost.data.image}
+                                            alt={regretPost.data.title}
+                                            width={600}
+                                            height={338}
+                                            class="h-full w-full object-cover"
+                                        />
+                                    </div>
+                                )}
+                                <div class="p-5">
+                                    {regretMood && (
+                                        <span
+                                            class={`inline-flex items-center gap-1.5 text-sm font-semibold ${regretMood.textClass}`}
+                                        >
                                             <span
-                                                class={`inline-flex items-center gap-1.5 text-sm font-semibold ${regretMood.textClass}`}
+                                                class={`h-2.5 w-2.5 rounded-full ${regretMood.dotClass}`}
+                                            />
+                                            {regretMood.cardLabel}
+                                        </span>
+                                    )}
+                                    <h3 class="text-ink group-hover:text-primary mt-3 text-lg font-bold transition-colors">
+                                        {regretPost.data.title}
+                                    </h3>
+                                    {regretPost.data.verdict && (
+                                        <p class="text-ink/70 mt-2 text-sm leading-snug italic">
+                                            “{regretPost.data.verdict}”
+                                        </p>
+                                    )}
+                                    <div class="mt-3 flex flex-wrap items-center gap-3">
+                                        {regretPost.data.rating != null && (
+                                            <span
+                                                class="flex items-center gap-1"
+                                                title={`${regretPost.data.rating} out of 5`}
                                             >
-                                                <span
-                                                    class={`h-2.5 w-2.5 rounded-full ${regretMood.dotClass}`}
+                                                <RatingStars
+                                                    rating={regretPost.data.rating}
+                                                    tone="primary"
                                                 />
-                                                {regretMood.cardLabel}
+                                                <span class="ledger text-ink/65 text-xs">
+                                                    {regretPost.data.rating}/5
+                                                </span>
                                             </span>
                                         )}
-                                        <h3 class="text-ink group-hover:text-primary mt-3 text-lg font-bold transition-colors">
-                                            {regretPost.data.title}
-                                        </h3>
-                                        {regretPost.data.verdict && (
-                                            <p class="text-ink/70 mt-2 text-sm leading-snug italic">
-                                                “{regretPost.data.verdict}”
-                                            </p>
-                                        )}
-                                        <div class="mt-3 flex flex-wrap items-center gap-3">
-                                            {regretPost.data.rating != null && (
-                                                <span
-                                                    class="flex items-center gap-1"
-                                                    title={`${regretPost.data.rating} out of 5`}
-                                                >
-                                                    <RatingStars
-                                                        rating={regretPost.data.rating}
-                                                        tone="primary"
-                                                    />
-                                                    <span class="ledger text-ink/65 text-xs">
-                                                        {regretPost.data.rating}/5
-                                                    </span>
-                                                </span>
-                                            )}
-                                            {regretPost.data.cost && (
-                                                <span class="ledger bg-softmarigold text-accent-content rounded-full px-2.5 py-1 text-xs font-semibold">
-                                                    {regretPost.data.cost}
-                                                </span>
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        )}
-                        {worthItPost && (
-                            <a
-                                href={`/${worthItPost.data.category}/${worthItPost.data.slug}`}
-                                class="group block"
-                            >
-                                <div class="border-secondary/25 bg-base-100 hover:border-secondary h-full overflow-hidden rounded-lg border-2 transition-colors duration-200">
-                                    {worthItPost.data.image && (
-                                        <div class="bg-base-200 aspect-video overflow-hidden">
-                                            <Image
-                                                src={worthItPost.data.image}
-                                                alt={worthItPost.data.title}
-                                                width={600}
-                                                height={338}
-                                                class="h-full w-full object-cover"
-                                            />
-                                        </div>
-                                    )}
-                                    <div class="p-5">
-                                        {worthItMood && (
-                                            <span
-                                                class={`inline-flex items-center gap-1.5 text-sm font-semibold ${worthItMood.textClass}`}
-                                            >
-                                                <span
-                                                    class={`h-2.5 w-2.5 rounded-full ${worthItMood.dotClass}`}
-                                                />
-                                                {worthItMood.cardLabel}
+                                        {regretPost.data.cost && (
+                                            <span class="ledger bg-softmarigold text-accent-content rounded-full px-2.5 py-1 text-xs font-semibold">
+                                                {regretPost.data.cost}
                                             </span>
                                         )}
-                                        <h3 class="text-ink group-hover:text-secondary mt-3 text-lg font-bold transition-colors">
-                                            {worthItPost.data.title}
-                                        </h3>
-                                        {worthItPost.data.verdict && (
-                                            <p class="text-ink/70 mt-2 text-sm leading-snug italic">
-                                                “{worthItPost.data.verdict}”
-                                            </p>
-                                        )}
-                                        <div class="mt-3 flex flex-wrap items-center gap-3">
-                                            {worthItPost.data.rating != null && (
-                                                <span
-                                                    class="flex items-center gap-1"
-                                                    title={`${worthItPost.data.rating} out of 5`}
-                                                >
-                                                    <RatingStars rating={worthItPost.data.rating} />
-                                                    <span class="ledger text-ink/65 text-xs">
-                                                        {worthItPost.data.rating}/5
-                                                    </span>
-                                                </span>
-                                            )}
-                                            {worthItPost.data.cost && (
-                                                <span class="ledger bg-softmarigold text-accent-content rounded-full px-2.5 py-1 text-xs font-semibold">
-                                                    {worthItPost.data.cost}
-                                                </span>
-                                            )}
-                                        </div>
                                     </div>
                                 </div>
-                            </a>
-                        )}
-                    </div>
+                            </div>
+                        </a>
+                    )}
+                    {worthItPost && (
+                        <a
+                            href={`/${worthItPost.data.category}/${worthItPost.data.slug}`}
+                            class="group block"
+                        >
+                            <div class="border-secondary/25 bg-base-100 hover:border-secondary h-full overflow-hidden rounded-lg border-2 transition-colors duration-200">
+                                {worthItPost.data.image && (
+                                    <div class="bg-base-200 aspect-video overflow-hidden">
+                                        <Image
+                                            src={worthItPost.data.image}
+                                            alt={worthItPost.data.title}
+                                            width={600}
+                                            height={338}
+                                            class="h-full w-full object-cover"
+                                        />
+                                    </div>
+                                )}
+                                <div class="p-5">
+                                    {worthItMood && (
+                                        <span
+                                            class={`inline-flex items-center gap-1.5 text-sm font-semibold ${worthItMood.textClass}`}
+                                        >
+                                            <span
+                                                class={`h-2.5 w-2.5 rounded-full ${worthItMood.dotClass}`}
+                                            />
+                                            {worthItMood.cardLabel}
+                                        </span>
+                                    )}
+                                    <h3 class="text-ink group-hover:text-secondary mt-3 text-lg font-bold transition-colors">
+                                        {worthItPost.data.title}
+                                    </h3>
+                                    {worthItPost.data.verdict && (
+                                        <p class="text-ink/70 mt-2 text-sm leading-snug italic">
+                                            “{worthItPost.data.verdict}”
+                                        </p>
+                                    )}
+                                    <div class="mt-3 flex flex-wrap items-center gap-3">
+                                        {worthItPost.data.rating != null && (
+                                            <span
+                                                class="flex items-center gap-1"
+                                                title={`${worthItPost.data.rating} out of 5`}
+                                            >
+                                                <RatingStars rating={worthItPost.data.rating} />
+                                                <span class="ledger text-ink/65 text-xs">
+                                                    {worthItPost.data.rating}/5
+                                                </span>
+                                            </span>
+                                        )}
+                                        {worthItPost.data.cost && (
+                                            <span class="ledger bg-softmarigold text-accent-content rounded-full px-2.5 py-1 text-xs font-semibold">
+                                                {worthItPost.data.cost}
+                                            </span>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    )}
                 </div>
-            </section>
-        )
-    }
+            </div>
+        </section>
+    )}
 
     <!-- ============ FIND WHAT YOU NEED, search + browse ============ -->
     <section class="bg-paper py-12 md:py-16">
@@ -326,37 +318,34 @@ const categorySpanClasses = [
                 class="border-base-300 bg-base-100 hover:border-ink/30 group flex items-center gap-3 rounded-full border-2 px-5 py-3.5 transition-colors"
             >
                 <SearchIcon class="text-ink/60 h-[1.15em] w-[1.15em] shrink-0" aria-hidden="true" />
-                <span class="text-ink/65 truncate"
-                    >Search {postCount} posts: vinyl, Taobao, aircon…</span
-                >
-                <span
-                    class="eyebrow bg-neutral text-neutral-content ml-auto hidden shrink-0 rounded-full px-3 py-1 text-[0.6rem] sm:inline"
-                    >Search</span
-                >
+                <span class="text-ink/65 truncate">
+                    Search {postCount} posts: vinyl, Taobao, aircon…
+                </span>
+                <span class="eyebrow bg-neutral text-neutral-content ml-auto hidden shrink-0 rounded-full px-3 py-1 text-[0.6rem] sm:inline">
+                    Search
+                </span>
             </a>
 
             <p class="eyebrow text-ink/65 mt-8 mb-4 text-[0.62rem]">Or jump to a category</p>
             <nav class="border-base-300 border-y" aria-label="Browse by category">
                 <div class="grid lg:grid-cols-12">
-                    {
-                        categories.map((cat, index) => (
-                            <a
-                                href={`/${cat.slug}`}
-                                class:list={[
-                                    'group border-base-300 flex items-center gap-3 border-b py-4 last:border-b-0 lg:border-r lg:border-b-0 lg:px-5 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0',
-                                    categorySpanClasses[index],
-                                ]}
-                            >
-                                <CategorySwatch color={cat.swatch} class="h-9 w-9 rounded-lg" />
-                                <span class="font-heading text-ink group-hover:text-primary font-bold transition-colors">
-                                    {cat.name}
-                                </span>
-                                <span class="ledger text-ink/65 ml-auto text-xs">
-                                    {categoryCounts[cat.slug]} posts
-                                </span>
-                            </a>
-                        ))
-                    }
+                    {categories.map((cat, index) => (
+                        <a
+                            href={`/${cat.slug}`}
+                            class:list={[
+                                'group border-base-300 flex items-center gap-3 border-b py-4 last:border-b-0 lg:border-r lg:border-b-0 lg:px-5 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0',
+                                categorySpanClasses[index],
+                            ]}
+                        >
+                            <CategorySwatch color={cat.swatch} class="h-9 w-9 rounded-lg" />
+                            <span class="font-heading text-ink group-hover:text-primary font-bold transition-colors">
+                                {cat.name}
+                            </span>
+                            <span class="ledger text-ink/65 ml-auto text-xs">
+                                {categoryCounts[cat.slug]} posts
+                            </span>
+                        </a>
+                    ))}
                 </div>
             </nav>
         </div>
@@ -372,7 +361,9 @@ const categorySpanClasses = [
                 class="mb-8"
             />
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {latestPosts.map((post) => <PostCard post={post} />)}
+                {latestPosts.map((post) => (
+                    <PostCard post={post} />
+                ))}
             </div>
         </div>
     </section>

@@ -33,98 +33,84 @@ const hasLists = pros.length > 0 || cons.length > 0
         <!-- header: label + star rating -->
         <div class="border-base-300 flex items-center justify-between gap-3 border-b px-5 py-4">
             <span class="eyebrow text-primary text-[0.7rem]">The verdict</span>
-            {
-                rating != null && (
-                    <span class="flex items-center gap-1.5" title={`${rating} out of 5`}>
-                        <RatingStars rating={rating} />
-                        <span class="ledger text-ink/50 text-xs font-semibold">{rating}/5</span>
-                    </span>
-                )
-            }
+            {rating != null && (
+                <span class="flex items-center gap-1.5" title={`${rating} out of 5`}>
+                    <RatingStars rating={rating} />
+                    <span class="ledger text-ink/50 text-xs font-semibold">{rating}/5</span>
+                </span>
+            )}
         </div>
 
         <div class="space-y-5 px-5 py-5">
-            {
-                verdict && (
-                    <p class="font-heading text-ink text-2xl leading-snug font-bold">“{verdict}”</p>
-                )
-            }
+            {verdict && (
+                <p class="font-heading text-ink text-2xl leading-snug font-bold">“{verdict}”</p>
+            )}
 
-            {
-                hasFigures && (
-                    <div class="flex flex-wrap gap-3">
-                        {cost && (
-                            <div class="bg-softmarigold rounded-xl px-4 py-3">
-                                <span class="eyebrow text-accent-content/55 block text-[0.58rem]">
-                                    What it cost
-                                </span>
-                                <span class="ledger text-ink mt-0.5 block text-lg font-bold">
-                                    {cost}
-                                </span>
-                            </div>
-                        )}
-                        {rec && (
-                            <div class={`rounded-xl px-4 py-3 ${rec.tintClass}`}>
-                                <span class="eyebrow block text-[0.58rem] opacity-65">
-                                    The call
-                                </span>
-                                <span class="mt-0.5 flex items-center gap-1.5 text-lg font-bold">
-                                    {RecommendationIcon && (
-                                        <RecommendationIcon
-                                            class="h-5 w-5 shrink-0"
+            {hasFigures && (
+                <div class="flex flex-wrap gap-3">
+                    {cost && (
+                        <div class="bg-softmarigold rounded-xl px-4 py-3">
+                            <span class="eyebrow text-accent-content/55 block text-[0.58rem]">
+                                What it cost
+                            </span>
+                            <span class="ledger text-ink mt-0.5 block text-lg font-bold">
+                                {cost}
+                            </span>
+                        </div>
+                    )}
+                    {rec && (
+                        <div class={`rounded-xl px-4 py-3 ${rec.tintClass}`}>
+                            <span class="eyebrow block text-[0.58rem] opacity-65">The call</span>
+                            <span class="mt-0.5 flex items-center gap-1.5 text-lg font-bold">
+                                {RecommendationIcon && (
+                                    <RecommendationIcon
+                                        class="h-5 w-5 shrink-0"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {rec.label}
+                            </span>
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {hasLists && (
+                <div class="border-base-300 grid gap-5 border-t pt-5 sm:grid-cols-2">
+                    {pros.length > 0 && (
+                        <div>
+                            <span class="eyebrow text-secondary text-[0.65rem]">What we loved</span>
+                            <ul class="mt-2.5 space-y-2">
+                                {pros.map((p) => (
+                                    <li class="text-ink/80 flex gap-2.5 text-sm leading-snug">
+                                        <ProIcon
+                                            class="text-secondary mt-0.5 h-4 w-4 shrink-0"
                                             aria-hidden="true"
                                         />
-                                    )}
-                                    {rec.label}
-                                </span>
-                            </div>
-                        )}
-                    </div>
-                )
-            }
-
-            {
-                hasLists && (
-                    <div class="border-base-300 grid gap-5 border-t pt-5 sm:grid-cols-2">
-                        {pros.length > 0 && (
-                            <div>
-                                <span class="eyebrow text-secondary text-[0.65rem]">
-                                    What we loved
-                                </span>
-                                <ul class="mt-2.5 space-y-2">
-                                    {pros.map((p) => (
-                                        <li class="text-ink/80 flex gap-2.5 text-sm leading-snug">
-                                            <ProIcon
-                                                class="text-secondary mt-0.5 h-4 w-4 shrink-0"
-                                                aria-hidden="true"
-                                            />
-                                            <span>{p}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        )}
-                        {cons.length > 0 && (
-                            <div>
-                                <span class="eyebrow text-primary text-[0.65rem]">
-                                    What bugged us
-                                </span>
-                                <ul class="mt-2.5 space-y-2">
-                                    {cons.map((c) => (
-                                        <li class="text-ink/80 flex gap-2.5 text-sm leading-snug">
-                                            <ConIcon
-                                                class="text-primary mt-0.5 h-4 w-4 shrink-0"
-                                                aria-hidden="true"
-                                            />
-                                            <span>{c}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        )}
-                    </div>
-                )
-            }
+                                        <span>{p}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+                    {cons.length > 0 && (
+                        <div>
+                            <span class="eyebrow text-primary text-[0.65rem]">What bugged us</span>
+                            <ul class="mt-2.5 space-y-2">
+                                {cons.map((c) => (
+                                    <li class="text-ink/80 flex gap-2.5 text-sm leading-snug">
+                                        <ConIcon
+                                            class="text-primary mt-0.5 h-4 w-4 shrink-0"
+                                            aria-hidden="true"
+                                        />
+                                        <span>{c}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+                </div>
+            )}
         </div>
     </div>
 </aside>

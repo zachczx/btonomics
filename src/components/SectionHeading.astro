@@ -29,20 +29,18 @@ const Heading = level
         >
             {title}
         </Heading>
-        {
-            action && (
-                <a
-                    href={action.href}
-                    class="text-ink/70 hover:text-primary group/action mb-1.5 inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold transition-colors"
-                >
-                    {action.label}
-                    <ActionIcon
-                        class="h-4 w-4 transition-transform group-hover/action:translate-x-0.5"
-                        aria-hidden="true"
-                    />
-                </a>
-            )
-        }
+        {action && (
+            <a
+                href={action.href}
+                class="text-ink/70 hover:text-primary group/action mb-1.5 inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold transition-colors"
+            >
+                {action.label}
+                <ActionIcon
+                    class="h-4 w-4 transition-transform group-hover/action:translate-x-0.5"
+                    aria-hidden="true"
+                />
+            </a>
+        )}
     </div>
     <div class="mt-3 flex items-center gap-2" aria-hidden="true">
         <span class="bg-ink/30 h-2.5 w-px"></span>

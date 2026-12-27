@@ -31,42 +31,40 @@ const sorts = [
 ]
 ---
 
-{
-    interactive && (
-        <div class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-            {filterable && (
-                <div class="bg-base-200 border-base-300 inline-flex gap-1 rounded-full border p-1">
-                    {filters.map((f) => (
-                        <button
-                            type="button"
-                            data-filter-for={id}
-                            data-value={f.value}
-                            data-active={f.value === 'all' ? 'true' : 'false'}
-                            class="text-ink/60 data-[active=true]:bg-neutral data-[active=true]:text-neutral-content cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors"
-                        >
-                            {f.label}
-                        </button>
-                    ))}
-                </div>
-            )}
-            {sortable && (
-                <label class="ml-auto flex items-center gap-2">
-                    <span class="eyebrow text-ink/45 text-[0.62rem]">Sort</span>
-                    <select
-                        data-sort-for={id}
-                        class="border-base-300 bg-base-100 text-ink focus:border-ink/40 cursor-pointer rounded-full border px-4 py-1.5 text-sm font-semibold focus:outline-none"
+{interactive && (
+    <div class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+        {filterable && (
+            <div class="bg-base-200 border-base-300 inline-flex gap-1 rounded-full border p-1">
+                {filters.map((f) => (
+                    <button
+                        type="button"
+                        data-filter-for={id}
+                        data-value={f.value}
+                        data-active={f.value === 'all' ? 'true' : 'false'}
+                        class="text-ink/60 data-[active=true]:bg-neutral data-[active=true]:text-neutral-content cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors"
                     >
-                        {sorts.map((s) => (
-                            <option value={s.value} selected={s.value === defaultSort}>
-                                {s.label}
-                            </option>
-                        ))}
-                    </select>
-                </label>
-            )}
-        </div>
-    )
-}
+                        {f.label}
+                    </button>
+                ))}
+            </div>
+        )}
+        {sortable && (
+            <label class="ml-auto flex items-center gap-2">
+                <span class="eyebrow text-ink/45 text-[0.62rem]">Sort</span>
+                <select
+                    data-sort-for={id}
+                    class="border-base-300 bg-base-100 text-ink focus:border-ink/40 cursor-pointer rounded-full border px-4 py-1.5 text-sm font-semibold focus:outline-none"
+                >
+                    {sorts.map((s) => (
+                        <option value={s.value} selected={s.value === defaultSort}>
+                            {s.label}
+                        </option>
+                    ))}
+                </select>
+            </label>
+        )}
+    </div>
+)}
 
 <div
     id={id}
@@ -76,16 +74,16 @@ const sorts = [
     ]}
     data-filter="all"
 >
-    {posts.map((post) => <PostCard post={post} />)}
+    {posts.map((post) => (
+        <PostCard post={post} />
+    ))}
 </div>
 
-{
-    interactive && (
-        <p data-empty-for={id} class="text-ink/55 mt-10 hidden text-center">
-            Nothing matches that filter yet.
-        </p>
-    )
-}
+{interactive && (
+    <p data-empty-for={id} class="text-ink/55 mt-10 hidden text-center">
+        Nothing matches that filter yet.
+    </p>
+)}
 
 <script>
     function setupGrid(grid: HTMLElement) {

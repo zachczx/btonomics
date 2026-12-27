@@ -29,7 +29,9 @@ const { tag } = Astro.params
 >
     <div class="mb-10" data-pagefind-ignore>
         <nav class="text-ink/55 mb-5 text-sm">
-            <a href="/" class="hover:text-primary transition-colors">Home</a>
+            <a href="/" class="hover:text-primary transition-colors">
+                Home
+            </a>
             <span class="mx-2 opacity-40">/</span>
             <span class="text-ink/80">Tag</span>
         </nav>
@@ -41,24 +43,24 @@ const { tag } = Astro.params
             class="mb-0"
         />
 
-        {
-            related.length > 0 && (
-                <div class="mt-6 flex flex-wrap items-center gap-2">
-                    <span class="eyebrow text-ink/40 text-[0.62rem]">Often appears with</span>
-                    {related.map((t) => (
-                        <a
-                            href={`/tag/${t}`}
-                            class="border-base-300 text-ink/70 hover:border-secondary hover:text-secondary rounded-full border px-3 py-1 text-sm transition-colors"
-                        >
-                            {t}
-                        </a>
-                    ))}
-                </div>
-            )
-        }
+        {related.length > 0 && (
+            <div class="mt-6 flex flex-wrap items-center gap-2">
+                <span class="eyebrow text-ink/40 text-[0.62rem]">Often appears with</span>
+                {related.map((t) => (
+                    <a
+                        href={`/tag/${t}`}
+                        class="border-base-300 text-ink/70 hover:border-secondary hover:text-secondary rounded-full border px-3 py-1 text-sm transition-colors"
+                    >
+                        {t}
+                    </a>
+                ))}
+            </div>
+        )}
     </div>
 
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((entry) => <PostCard post={entry} />)}
+        {filtered.map((entry) => (
+            <PostCard post={entry} />
+        ))}
     </div>
 </Layout>

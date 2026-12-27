@@ -16,9 +16,9 @@ import MenuIcon from '~icons/mingcute/menu-line'
                 <p class="eyebrow text-ink/70 text-[0.62rem]">4-room HDB · since 2018</p>
                 <a href="/" class="flex items-center gap-2.5 justify-self-center">
                     <span class="bg-primary block h-3.5 w-3.5 rounded-[4px]"></span>
-                    <span class="font-heading text-ink text-3xl font-extrabold tracking-tight"
-                        >BTOnomics</span
-                    >
+                    <span class="font-heading text-ink text-3xl font-extrabold tracking-tight">
+                        BTOnomics
+                    </span>
                 </a>
                 <a
                     href="/search"
@@ -43,48 +43,46 @@ import MenuIcon from '~icons/mingcute/menu-line'
                         tabindex="0"
                         class="dropdown-content border-base-300 bg-base-100 rounded-box z-[1] mt-2 w-60 border p-2 shadow-lg"
                     >
-                        {
-                            categories.map((cat) => (
-                                <li>
-                                    <a
-                                        href={`/${cat.slug}`}
-                                        class="hover:bg-base-200 flex items-center gap-3 rounded-lg px-3 py-2 transition-colors"
-                                    >
-                                        <CategorySwatch
-                                            color={cat.swatch}
-                                            class="h-7 w-7 rounded-md"
-                                        />
-                                        <span class="text-ink font-semibold">{cat.name}</span>
-                                    </a>
-                                </li>
-                            ))
-                        }
+                        {categories.map((cat) => (
+                            <li>
+                                <a
+                                    href={`/${cat.slug}`}
+                                    class="hover:bg-base-200 flex items-center gap-3 rounded-lg px-3 py-2 transition-colors"
+                                >
+                                    <CategorySwatch color={cat.swatch} class="h-7 w-7 rounded-md" />
+                                    <span class="text-ink font-semibold">{cat.name}</span>
+                                </a>
+                            </li>
+                        ))}
                     </ul>
                 </div>
                 <a
                     href="/blog"
                     class="text-ink/75 hover:text-primary px-4 py-1.5 font-semibold transition-colors"
-                    >All posts</a
                 >
+                    All posts
+                </a>
                 <a
                     href="/verdicts"
                     class="text-ink/75 hover:text-primary px-4 py-1.5 font-semibold transition-colors"
-                    >Verdicts</a
                 >
+                    Verdicts
+                </a>
                 <a
                     href="/about-us"
                     class="text-ink/75 hover:text-primary px-4 py-1.5 font-semibold transition-colors"
-                    >About</a
                 >
+                    About
+                </a>
             </div>
         </div>
 
         <div class="flex items-center justify-between gap-4 py-3.5 lg:hidden">
             <a href="/" class="flex items-center gap-2.5">
                 <span class="bg-primary block h-3.5 w-3.5 rounded-[4px]"></span>
-                <span class="font-heading text-ink text-2xl font-extrabold tracking-tight"
-                    >BTOnomics</span
-                >
+                <span class="font-heading text-ink text-2xl font-extrabold tracking-tight">
+                    BTOnomics
+                </span>
             </a>
 
             <div class="dropdown dropdown-end">
@@ -96,18 +94,26 @@ import MenuIcon from '~icons/mingcute/menu-line'
                     class="menu menu-sm dropdown-content border-base-300 bg-base-100 rounded-box z-[1] mt-3 w-52 border p-2 shadow-lg"
                 >
                     <li class="menu-title text-ink/40">Browse</li>
-                    {
-                        categories.map((cat) => (
-                            <li>
-                                <a href={`/${cat.slug}`}>{cat.name}</a>
-                            </li>
-                        ))
-                    }
-                    <li><div class="bg-base-300 my-1 h-px"></div></li>
-                    <li><a href="/blog">All posts</a></li>
-                    <li><a href="/verdicts">Verdicts</a></li>
-                    <li><a href="/search">Search</a></li>
-                    <li><a href="/about-us">About</a></li>
+                    {categories.map((cat) => (
+                        <li>
+                            <a href={`/${cat.slug}`}>{cat.name}</a>
+                        </li>
+                    ))}
+                    <li>
+                        <div class="bg-base-300 my-1 h-px"></div>
+                    </li>
+                    <li>
+                        <a href="/blog">All posts</a>
+                    </li>
+                    <li>
+                        <a href="/verdicts">Verdicts</a>
+                    </li>
+                    <li>
+                        <a href="/search">Search</a>
+                    </li>
+                    <li>
+                        <a href="/about-us">About</a>
+                    </li>
                 </ul>
             </div>
         </div>

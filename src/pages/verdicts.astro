@@ -30,14 +30,14 @@ const failCount = reviews.filter((p) => p.data.mood === 'negative').length
             Everything we made a real call on, the stuff worth your money, the lessons, and the
             stuff that wasn't. No sponsors, no affiliate kickbacks, just our own receipts.
         </p>
-        <div
-            class="ledger text-base-content/55 mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm"
-        >
+        <div class="ledger text-base-content/55 mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm">
             <span>
                 <strong class="text-base-content text-lg font-extrabold">{reviews.length}</strong>
                 verdicts
             </span>
-            <span class="text-ink/20" aria-hidden="true">·</span>
+            <span class="text-ink/20" aria-hidden="true">
+                ·
+            </span>
             <span class="inline-flex items-center gap-1">
                 <strong class="text-accent-content text-lg font-extrabold">
                     {avgRating.toFixed(1)}
@@ -45,12 +45,16 @@ const failCount = reviews.filter((p) => p.data.mood === 'negative').length
                 avg
                 <RatingIcon class="text-accent-content h-4 w-4" aria-hidden="true" />
             </span>
-            <span class="text-ink/20" aria-hidden="true">·</span>
+            <span class="text-ink/20" aria-hidden="true">
+                ·
+            </span>
             <span>
                 <strong class="text-secondary text-lg font-extrabold">{winCount}</strong> wins /
                 <strong class="text-base-content text-lg font-extrabold">{lessonCount}</strong>
-                lessons /
-                <strong class="text-primary text-lg font-extrabold">{failCount}</strong> fails
+                lessons /<strong class="text-primary text-lg font-extrabold">
+                    {failCount}
+                </strong>{' '}
+                fails
             </span>
         </div>
     </div>
