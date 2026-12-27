@@ -7,38 +7,25 @@
 
     /* --- TWO-TONE WALL ---
        Plaster above, eclipse grey below, walnut for ink and floor.
-       Primary / secondary / accent are the retired coral / teal / marigold:
-       inner pages still use them for Worth it and Regret until they are restyled.
+       daisyUI only supplies the mobile menu's dropdown; these keep its defaults on palette.
     */
-    --color-primary: #ff5a45; /* coral */
-    --color-primary-content: #1b1714; /* ink text, white on coral fails WCAG AA */
-
-    --color-secondary: #0e9aa0; /* teal */
-    --color-secondary-content: #1b1714; /* ink text, white on teal fails WCAG AA */
-
-    --color-accent: #ffb22e; /* marigold */
-    --color-accent-content: #2a1c06;
-
-    --color-neutral: #2b1e18; /* walnut, primary CTAs / strong surfaces */
+    --color-primary: #2b1e18;
+    --color-primary-content: #efeeea;
+    --color-secondary: #c9cbcb;
+    --color-secondary-content: #2b1e18;
+    --color-accent: #f2b544;
+    --color-accent-content: #2b1e18;
+    --color-neutral: #2b1e18;
     --color-neutral-content: #efeeea;
 
-    --color-base-100: #f7f6f3; /* near tint of plaster, for cards */
-    --color-base-200: #efeeea; /* plaster, the page ground */
-    --color-base-300: #b9bbbb; /* hairline */
-    --color-base-content: #2b1e18; /* walnut text */
+    --color-base-100: #efeeea;
+    --color-base-200: #efeeea;
+    --color-base-300: #b9bbbb;
+    --color-base-content: #2b1e18;
 
-    --color-info: #0e9aa0;
-    --color-info-content: #ffffff;
-    --color-success: #0e9aa0; /* WORTH IT = teal */
-    --color-success-content: #1b1714; /* ink, AA contrast on teal */
-    --color-warning: #ffb22e;
-    --color-warning-content: #2a1c06;
-    --color-error: #ff5a45; /* REGRET = coral */
-    --color-error-content: #1b1714; /* ink, AA contrast on coral */
-
-    --radius-box: 1.1rem;
-    --radius-field: 0.7rem;
-    --radius-selector: 2rem;
+    --radius-box: 4px;
+    --radius-field: 4px;
+    --radius-selector: 999px;
 }
 
 @theme {
@@ -50,21 +37,15 @@
     --color-eclipse: #c9cbcb; /* lower wall: grey bands */
     --color-walnut: #2b1e18; /* floor: text on light grounds, dark bands */
     --color-lamp: #f2b544; /* marks, and link hover on walnut. Never text on a light ground */
-    --color-on-walnut-muted: #d6cdc4;
-    --color-rule-plaster: #b9bbbb;
-    --color-rule-eclipse: #9a9c9c;
-    --color-rule-walnut: #6b5a51;
-    --color-link-hover: #6f4508;
+}
 
-    /* older names, still used by inner pages */
-    --color-paper: #efeeea;
-    --color-ink: #2b1e18;
-    --color-softcoral: #ffece8;
-    --color-softteal: #def3f3;
-    --color-softmarigold: #fff1d6;
-    --color-blueprint: #c9b8a3;
-    --color-wintext: #08747a;
-    --color-failtext: #b83a2d;
+/* Colours that depend on the band they sit in. on-plaster / on-eclipse / on-walnut set the
+   values, so a component can use border-rule or text-muted without knowing its ground. */
+@theme inline {
+    --color-rule: var(--rule);
+    --color-muted: var(--muted);
+    --color-link-hover: var(--link-hover);
+    --color-mark-edge: var(--mark-edge);
 }
 
 @layer base {
@@ -95,6 +76,11 @@
 
 @layer utilities {
     :root {
+        --rule: #b9bbbb;
+        --muted: #54463e;
+        --link-hover: #6f4508;
+        --focus-ring: #2b1e18;
+        --mark-edge: #2b1e18;
         scrollbar-gutter: stable;
         scroll-padding-top: 24px;
     }
@@ -137,11 +123,72 @@
     );
 }
 
-/* dark band: ground, text and focus ring together */
+/* Bands. Each sets its ground, its text, and the ground-dependent colours above. */
+@utility on-plaster {
+    --rule: #b9bbbb;
+    --muted: #54463e;
+    --link-hover: #6f4508;
+    --focus-ring: var(--color-walnut);
+    --mark-edge: var(--color-walnut);
+    background-color: var(--color-plaster);
+    color: var(--color-walnut);
+}
+@utility on-eclipse {
+    --rule: #9a9c9c;
+    --muted: #54463e;
+    --link-hover: #6f4508;
+    --focus-ring: var(--color-walnut);
+    --mark-edge: var(--color-walnut);
+    background-color: var(--color-eclipse);
+    color: var(--color-walnut);
+}
 @utility on-walnut {
+    --rule: #6b5a51;
+    --muted: #d6cdc4;
+    --link-hover: var(--color-lamp);
     --focus-ring: var(--color-lamp);
+    --mark-edge: var(--color-lamp);
     background-color: var(--color-walnut);
     color: var(--color-plaster);
+}
+
+/* the only rounded things on the site besides 4px images */
+@utility pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding-inline: 26px;
+    border: 1px solid var(--color-walnut);
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+        color 150ms,
+        background-color 150ms;
+}
+@utility pill-solid {
+    background-color: var(--color-walnut);
+    color: var(--color-plaster);
+    &:hover {
+        color: var(--color-lamp);
+    }
+}
+@utility pill-outline {
+    &:hover {
+        background-color: var(--color-walnut);
+        color: var(--color-plaster);
+    }
+}
+
+/* standalone link */
+@utility link-line {
+    text-decoration-line: underline;
+    text-underline-offset: 5px;
+    transition: color 150ms;
+    &:hover {
+        color: var(--link-hover);
+    }
 }
 
 /* Archivo expanded and light for display, slightly wide for sub-headings */
@@ -151,6 +198,21 @@
     font-size: clamp(2.4rem, 5.6vw, 5.25rem);
     line-height: 1;
     letter-spacing: -0.04em;
+}
+@utility type-page {
+    font-stretch: 125%;
+    font-weight: 250;
+    font-size: clamp(2.2rem, 4.8vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+/* post titles run long, so they are narrower and a little heavier than type-page */
+@utility type-article {
+    font-stretch: 118%;
+    font-weight: 300;
+    font-size: clamp(2rem, 4.2vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
 }
 @utility type-section {
     font-stretch: 125%;
@@ -180,53 +242,12 @@
     letter-spacing: -0.01em;
 }
 
-/* The next three belong to the previous design and are only used by inner pages */
-
-/* small bold label */
-@utility eyebrow {
-    font-family: var(--font-body);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 700;
-    line-height: 1;
-}
-
-/* aligned numerals for costs / counts */
-@utility ledger {
-    font-variant-numeric: tabular-nums;
-}
-
-/* hand-drawn highlight swipe on a word */
-@utility marker {
-    background-image: linear-gradient(
-        transparent 58%,
-        color-mix(in srgb, var(--color-accent) 55%, transparent) 58%
-    );
-    padding-inline: 0.06em;
-}
-
-/* faint architectural grid, "graph paper" blueprint motif */
-@utility blueprint {
-    background-image:
-        linear-gradient(var(--color-blueprint) 1px, transparent 1px),
-        linear-gradient(90deg, var(--color-blueprint) 1px, transparent 1px);
-    background-size: 28px 28px;
-}
-
-@utility text-list-dot {
-    span:not(:last-of-type)::after {
-        content: '/';
-        margin-inline-start: 0.25rem;
-        margin-inline-end: 0.25rem;
-    }
-}
-
 /* --- accessibility ------------------------------------------------ */
 
 /* visible keyboard focus on all interactive elements */
 @layer base {
     :focus-visible {
-        outline: 2px solid var(--focus-ring, var(--color-walnut));
+        outline: 2px solid var(--focus-ring);
         outline-offset: 2px;
         border-radius: 3px;
     }

@@ -1,23 +1,19 @@
 ---
 import dayjs from 'dayjs'
-import relativeTime from 'dayjs/plugin/relativeTime'
+import utc from 'dayjs/plugin/utc'
 
-dayjs.extend(relativeTime)
+// Absolute dates only: the site is static, so "5 months ago" would be frozen at build time.
+// Post dates are midnight UTC, so format in UTC or a build west of Greenwich shows the day before.
+dayjs.extend(utc)
 
 interface Props {
     date: Date
-    mode?: 'update'
+    format?: string
     class?: string
 }
-
-const { date, mode, class: className } = Astro.props
-const label = mode === 'update' ? 'Updated' : 'Published'
+const { date, format = 'D MMMM YYYY', class: className } = Astro.props
 ---
 
-<time
-    datetime={date.toISOString()}
-    class:list={['tooltip', className]}
-    data-tip={`${label} on ${dayjs(date).format('D MMM YYYY')}`}
->
-    {dayjs(date).fromNow()}
+<time datetime={date.toISOString()} class:list={['tabular-nums', className]}>
+    {dayjs.utc(date).format(format)}
 </time>

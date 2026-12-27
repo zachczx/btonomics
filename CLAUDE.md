@@ -37,7 +37,7 @@ Although `slug` is optional in the schema for migrated content compatibility, th
 
 There is **one** browse axis: the `category` string in each post's frontmatter — one of `"Renovation"`, `"Honest Reviews"`, `"Shopping"`, `"Maintenance"`, `"General"`. These mirror the on-disk folders (`renovation/`, `honestReviews/`, etc.). A post's **canonical URL is built from its category**: `getCategorySlug(entry.data.category)` resolves it to a slug, so posts live at `/renovation/<slug>`, `/honest-reviews/<slug>`, etc.
 
-`src/data/categories.ts` is the single source of truth for those 5 categories — each entry has `slug`, display `name` (e.g. "Honest Reviews" shows as **Reviews**), canonical `category` (the frontmatter value), a `description`, and a paint-chip `swatch` colour (rendered via `src/components/CategorySwatch.astro`; the old emoji icons + soft-tint tiles were dropped as too generic). It drives the header links, the homepage category columns, and `src/pages/[category]/index.astro` (which `getStaticPaths`-emits exactly these 5 slugs and filters by `getCategorySlug(data.category) === slug`). `getCategorySlug()` and `getCategoryBySlug()` live in `src/lib/utils.ts` / `categories.ts`.
+`src/data/categories.ts` is the single source of truth for those 5 categories — each entry has `slug`, display `name` (e.g. "Honest Reviews" shows as **Reviews**), canonical `category` (the frontmatter value), and a `description`. It drives the header links, `src/components/CategoryColumns.astro`, the sections of `/blog`, and `src/pages/[category]/index.astro` (which `getStaticPaths`-emits exactly these 5 slugs and filters by `getCategorySlug(data.category) === slug`). `getCategorySlug()` and `getCategoryBySlug()` live in `src/lib/utils.ts` / `categories.ts`.
 
 > Historical note: there used to be a second, tag-driven set of "topical" categories (`painting-walls`, `flooring`, …). It was retired — the tag→category mappings were typo-ridden and left 30% of posts uncovered. See `redesign.md`.
 
@@ -46,10 +46,10 @@ There is **one** browse axis: the `category` string in each post's frontmatter �
 ### Routes
 
 - `/` (`pages/index.astro`) — hero with the render/photo `<CompareSlider>`, guides (eight numbered steps plus two short lists), three verdicts, latest 6 posts, category columns. The guides and verdicts are hand-picked in `src/data/homepage.ts`; `resolvePicks()` fails the build if a slug there no longer exists.
-- `/guides` — every post tagged `Guide` (case-sensitive), in a sortable `<PostGrid>`.
-- `/[category]/` — one of the 5 category listings; identity header (icon + tint), count, breadcrumb, sortable post grid (`<PostGrid>`), "keep browsing" switcher.
+- `/guides` — the main way into the site: the numbered renovation steps, then every post tagged `Guide` (case-sensitive) in a sortable `<PostGrid>`.
+- `/[category]/` — one of the 5 category listings: page header, sortable `<PostGrid>`, then the other categories.
 - `/[category]/[id]` — a post; `id` is the post `slug`. Renders MDX `<Content />` inside `<Prose>` with a sticky `<TableOfContents>` (plus a collapsible mobile TOC) built from `render()` headings, a byline read-time estimate, and a "Keep reading" related-posts grid (`getRelatedPosts`).
-- `/verdicts` — cross-category hub of every post carrying review data (`verdict`, `recommend`, `rating`, `cost`, `pros`, or `cons`); `<PostGrid>` with sort + All/Worth it/Lessons/Regrets filter, defaulting to highest-rated.
+- `/verdicts` — cross-category hub of every post carrying review data (`verdict`, `recommend`, `rating`, `cost`, `pros`, or `cons`); `<PostGrid>` with sort + All/Worth it/Lessons/Regrets filter, defaulting to highest-rated, shown as verdict cards.
 - `/tag/[tag]` — posts for a tag, with a "often appears with" related-tags row (`getRelatedTags`).
 - `/blog`, `/about-us`, `/search`.
 
@@ -63,13 +63,13 @@ Search uses **astro-pagefind**. The index is generated only during `pnpm build`,
 
 **Tailwind CSS v4** via the Vite plugin — there is **no `tailwind.config.js`**. All config lives in `src/styles/global.css` using `@import 'tailwindcss'`, `@plugin`, and `@theme`. **daisyUI v5** provides components; the active theme is the custom `hometheme` defined inline in `global.css` (`Layout.astro` sets `data-theme="hometheme"`). The current direction is the **two-tone wall** (December 2026), taken from the flat's own white-over-grey walls. The brief is `design/landing-a-handover.md`; `redesign.md` describes the previous direction and is superseded.
 
-**The motif.** A hard-edged split, plaster above and grey below, never blended (`two-tone-wall` utility on the homepage hero). Full-bleed bands then read as upper wall (`bg-plaster`), lower wall (`bg-eclipse`), floor (`on-walnut`). Nothing should compete with it: no gradients, shadows, bordered cards, or extra accent colours.
+**The motif.** A hard-edged split, plaster above and grey below, never blended. Pages are stacked full-bleed bands that read as upper wall, lower wall, floor: a `<PageHeader>` on plaster, content on grey, the walnut footer. Nothing should compete with it: no gradients, shadows, bordered cards, or extra accent colours.
 
-**Palette.** `plaster` `#efeeea` (ground), `eclipse` `#c9cbcb` (grey bands), `walnut` `#2b1e18` (text, dark bands, primary button), `lamp` `#f2b544` (marks, and link hover on walnut; never text on a light ground), plus `on-walnut-muted`, `rule-plaster` / `rule-eclipse` / `rule-walnut` for hairlines and `link-hover` for links on light grounds. `on-walnut` sets ground, text and focus-ring colour together. Radius is 4px on images and full on pill buttons; nothing else is rounded.
+**Bands and colour.** Put `on-plaster`, `on-eclipse` or `on-walnut` on a section and a `shell` (the 1240px column) inside it. Each band sets its ground, its text and the colours that depend on them, so components use `border-rule`, `text-muted`, `hover:text-link-hover` and never need to know where they sit. Raw colours: `plaster` `#efeeea`, `eclipse` `#c9cbcb`, `walnut` `#2b1e18`, `lamp` `#f2b544` (marks, and hover text on walnut; never text on a light ground). Images have a 4px radius and `pill` buttons are fully round; nothing else is rounded. Standalone links use `link-line`.
 
-**Type.** One family, **Archivo** variable, self-hosted via `@fontsource-variable/archivo` using the file with both weight and width axes. Display text is expanded (125%) and light; body is normal width. Use the role utilities `type-hero`, `type-section`, `type-numeral`, `type-feature`, `type-subhead`. `shell` is the 1240px page column. No uppercase labels, eyebrows or monospace in new work.
+**Type.** One family, **Archivo** variable, self-hosted via `@fontsource-variable/archivo` using the file with both weight and width axes. Display text is expanded and light; body is normal width. Use the role utilities: `type-hero`, `type-page`, `type-article` (post titles), `type-section`, `type-feature`, `type-subhead`, `type-numeral`. No uppercase labels, eyebrows or monospace.
 
-**Migration state.** Only the homepage, header and footer are in the new design. Inner pages inherit its fonts and ground but still use the older pieces: coral/teal/marigold (`primary`/`secondary`/`accent`, with Worth it = teal and Regret = coral), `paper` and `ink` (now aliases of the plaster and walnut values), the `soft*` tints, and the `eyebrow`, `marker` and `blueprint` utilities. Keep those until the pages using them are restyled. `ledger` (`tabular-nums`) is still fine to use.
+**Shared pieces.** `PostGrid` lists posts as `PostCard`, or as `VerdictCard` (rating first) with `card="verdict"`; `PostRow` is the text-only row; `MoodMark` draws the verdict marker, whose three shapes differ as well as their colours; `ReviewSummary` is the walnut verdict panel in a review; `Prose` styles MDX. Dates are absolute because the site is static. daisyUI is only used for the mobile menu's dropdown.
 
 **Whitespace.** `astro.config.mjs` sets `compressHTML: true` on purpose. Astro 7's default (`'jsx'`) drops line breaks next to elements, so `<strong>{n}</strong>` followed by text on the next line would render with no space.
 

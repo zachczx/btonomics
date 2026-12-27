@@ -1,6 +1,7 @@
 ---
 import PostCard from './PostCard.astro'
 import type { CollectionEntry } from 'astro:content'
+import VerdictCard from './VerdictCard.astro'
 import { MOOD_FILTERS } from '../lib/post-semantics'
 
 interface Props {
@@ -11,6 +12,8 @@ interface Props {
     filterable?: boolean
     /** which sort option is selected on load */
     defaultSort?: 'newest' | 'oldest' | 'rating'
+    /** 'verdict' leads with the rating; 'post' leads with the title */
+    card?: 'post' | 'verdict'
     /** unique id, needed if more than one grid lives on the same page */
     id?: string
 }
@@ -19,6 +22,7 @@ const {
     sortable = false,
     filterable = false,
     defaultSort = 'newest',
+    card = 'post',
     id = 'postgrid',
 } = Astro.props
 
@@ -27,21 +31,25 @@ const filters = [{ value: 'all', label: 'All' }, ...MOOD_FILTERS]
 const sorts = [
     { value: 'newest', label: 'Newest' },
     { value: 'oldest', label: 'Oldest' },
-    { value: 'rating', label: 'Highest rated' },
+    // only worth offering when something here has been rated
+    ...(posts.some((p) => p.data.rating != null)
+        ? [{ value: 'rating', label: 'Highest rated' }]
+        : []),
 ]
+const Card = card === 'verdict' ? VerdictCard : PostCard
 ---
 
 {interactive && (
-    <div class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+    <div class="mb-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 text-[15px]">
         {filterable && (
-            <div class="bg-base-200 border-base-300 inline-flex gap-1 rounded-full border p-1">
+            <div class="flex flex-wrap" role="group" aria-label="Filter by verdict">
                 {filters.map((f) => (
                     <button
                         type="button"
                         data-filter-for={id}
                         data-value={f.value}
-                        data-active={f.value === 'all' ? 'true' : 'false'}
-                        class="text-ink/60 data-[active=true]:bg-neutral data-[active=true]:text-neutral-content cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors"
+                        aria-pressed={f.value === 'all' ? 'true' : 'false'}
+                        class="hover:text-link-hover aria-pressed:bg-walnut aria-pressed:text-plaster min-h-11 cursor-pointer rounded-full px-4 transition-colors"
                     >
                         {f.label}
                     </button>
@@ -49,11 +57,11 @@ const sorts = [
             </div>
         )}
         {sortable && (
-            <label class="ml-auto flex items-center gap-2">
-                <span class="eyebrow text-ink/45 text-[0.62rem]">Sort</span>
+            <label class="ml-auto flex items-center gap-3">
+                Sort
                 <select
                     data-sort-for={id}
-                    class="border-base-300 bg-base-100 text-ink focus:border-ink/40 cursor-pointer rounded-full border px-4 py-1.5 text-sm font-semibold focus:outline-none"
+                    class="border-walnut min-h-11 cursor-pointer rounded-full border bg-transparent px-4"
                 >
                     {sorts.map((s) => (
                         <option value={s.value} selected={s.value === defaultSort}>
@@ -69,18 +77,18 @@ const sorts = [
 <div
     id={id}
     class:list={[
-        'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3',
+        'grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3',
         interactive && 'js-postgrid',
     ]}
     data-filter="all"
 >
     {posts.map((post) => (
-        <PostCard post={post} />
+        <Card post={post} />
     ))}
 </div>
 
 {interactive && (
-    <p data-empty-for={id} class="text-ink/55 mt-10 hidden text-center">
+    <p data-empty-for={id} class="hidden">
         Nothing matches that filter yet.
     </p>
 )}
@@ -123,7 +131,7 @@ const sorts = [
         filterBtns.forEach((btn) => {
             btn.addEventListener('click', () => {
                 grid.dataset.filter = btn.dataset.value ?? 'all'
-                filterBtns.forEach((b) => b.setAttribute('data-active', String(b === btn)))
+                filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)))
                 apply()
             })
         })

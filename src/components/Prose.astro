@@ -2,13 +2,42 @@
 ---
 
 <article
-    class="prose prose-lg font-body prose-headings:font-heading prose-headings:tracking-tight prose-headings:text-base-content prose-h2:mt-14 prose-h2:mb-4 prose-h2:text-3xl prose-h3:mt-10 prose-h3:mb-3 prose-h3:text-xl prose-p:leading-[1.75] prose-a:font-medium prose-a:text-secondary prose-a:underline prose-a:decoration-secondary/35 prose-a:underline-offset-[3px] prose-a:transition-colors hover:prose-a:text-primary hover:prose-a:decoration-primary prose-strong:font-bold prose-strong:text-base-content prose-blockquote:border-l-4 prose-blockquote:border-secondary prose-blockquote:bg-base-200/60 prose-blockquote:rounded-r-md prose-blockquote:py-1 prose-blockquote:font-heading prose-blockquote:not-italic prose-blockquote:text-base-content/80 prose-img:rounded-lg prose-img:shadow-sm prose-figcaption:text-center prose-figcaption:font-body prose-figcaption:italic prose-figcaption:text-base-content/55 prose-hr:border-base-300 prose-li:marker:text-secondary mx-auto max-w-[44rem]"
+    class="prose prose-lg prose-headings:font-heading prose-headings:font-[450] prose-headings:tracking-[-0.02em] prose-headings:font-stretch-[112%] prose-h2:mt-16 prose-h2:mb-5 prose-h2:text-[1.75rem] prose-h2:leading-[1.15] prose-h3:mt-11 prose-h3:mb-3 prose-h3:text-[1.3rem] prose-h3:leading-[1.25] prose-p:leading-[1.7] prose-li:leading-[1.6] prose-a:font-normal prose-a:underline-offset-4 prose-a:transition-colors hover:prose-a:text-link-hover prose-strong:font-semibold prose-blockquote:border-l-2 prose-blockquote:font-normal prose-blockquote:not-italic prose-img:rounded prose-figcaption:text-sm prose-table:text-base max-w-[44rem] [&>:first-child]:mt-0!"
     data-pagefind-body
 >
     <slot />
 </article>
 
+<style>
+    /* typography plugin colours, from the band the article sits in */
+    .prose {
+        --tw-prose-body: currentColor;
+        --tw-prose-headings: currentColor;
+        --tw-prose-lead: currentColor;
+        --tw-prose-links: currentColor;
+        --tw-prose-bold: currentColor;
+        --tw-prose-counters: currentColor;
+        --tw-prose-bullets: currentColor;
+        --tw-prose-hr: var(--rule);
+        --tw-prose-quotes: currentColor;
+        --tw-prose-quote-borders: currentColor;
+        --tw-prose-captions: var(--muted);
+        --tw-prose-code: currentColor;
+        --tw-prose-th-borders: currentColor;
+        --tw-prose-td-borders: var(--rule);
+    }
+</style>
+
 <style is:global>
+    /* old posts contain long bare URLs and wide tables; keep both inside the column */
+    .prose {
+        overflow-wrap: anywhere;
+    }
+    .prose table {
+        display: block;
+        overflow-x: auto;
+        overflow-wrap: normal;
+    }
     @media screen and (max-width: 767px) {
         iframe[src*='youtube'] {
             width: 100% !important;

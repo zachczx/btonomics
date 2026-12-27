@@ -7,10 +7,9 @@ import { ClientRouter } from 'astro:transitions'
 interface Props {
     title: string
     description: string
-    fullBleed?: boolean
 }
 
-const { title, description, fullBleed = false } = Astro.props
+const { title, description } = Astro.props
 ---
 
 <!doctype html>
@@ -33,18 +32,11 @@ const { title, description, fullBleed = false } = Astro.props
         <title>{title} | BTOnomics</title>
         <ClientRouter />
     </head>
-    <body class="bg-base-200 font-body">
+    <body class="on-plaster font-body text-[17px] leading-[1.55]">
         <Navbar />
-        <slot name="hero" />
-        {fullBleed ? (
+        <main>
             <slot />
-        ) : (
-            <div class="grid justify-items-center">
-                <div class="w-full p-4 md:max-w-(--breakpoint-2xl) lg:p-8">
-                    <slot />
-                </div>
-            </div>
-        )}
-        <Footer class={fullBleed ? undefined : 'mt-20'} />
+        </main>
+        <Footer />
     </body>
 </html>

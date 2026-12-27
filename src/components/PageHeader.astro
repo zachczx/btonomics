@@ -1,0 +1,38 @@
+---
+// Top of every listing page: the upper wall. The default slot is the introduction beside
+// the title; "below" takes anything that belongs under both, such as counts or tags.
+interface Props {
+    title: string
+    crumbs?: { label: string; href: string }[]
+}
+const { title, crumbs = [] } = Astro.props
+---
+
+<div class="shell pt-6 pb-14 lg:pt-12 lg:pb-18">
+    {crumbs.length > 0 && (
+        <nav class="text-muted mb-6 flex gap-2 text-[15px]" aria-label="Breadcrumb">
+            {crumbs.map((crumb) => (
+                <>
+                    <a href={crumb.href} class="hover:text-link-hover transition-colors">
+                        {crumb.label}
+                    </a>
+                    <span aria-hidden="true">/</span>
+                </>
+            ))}
+            <span aria-current="page">{title}</span>
+        </nav>
+    )}
+    <div class="flex flex-wrap items-end justify-between gap-x-18 gap-y-6">
+        <h1 class="type-page flex-[999_1_min(420px,100%)] text-balance">{title}</h1>
+        {Astro.slots.has('default') && (
+            <div class="max-w-[440px] flex-[1_1_300px] lg:basis-[400px]">
+                <slot />
+            </div>
+        )}
+    </div>
+    {Astro.slots.has('below') && (
+        <div class="mt-8">
+            <slot name="below" />
+        </div>
+    )}
+</div>

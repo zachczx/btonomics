@@ -1,8 +1,8 @@
 ---
 import type { GetStaticPaths } from 'astro'
 import Layout from '../../layouts/Layout.astro'
-import PostCard from '../../components/PostCard.astro'
-import SectionHeading from '../../components/SectionHeading.astro'
+import PageHeader from '../../components/PageHeader.astro'
+import PostGrid from '../../components/PostGrid.astro'
 import { getCollection } from 'astro:content'
 import { GetUniqueTags, getRelatedTags } from '../../lib/utils'
 
@@ -27,40 +27,31 @@ const { tag } = Astro.params
     title={`${tag} Posts: HDB Guides & Honest Reviews`}
     description={`Browse ${filtered.length} ${filtered.length === 1 ? 'post' : 'posts'} tagged "${tag}" on BTOnomics, covering honest HDB renovation lessons, reviews, shopping, and home maintenance.`}
 >
-    <div class="mb-10" data-pagefind-ignore>
-        <nav class="text-ink/55 mb-5 text-sm">
-            <a href="/" class="hover:text-primary transition-colors">
-                Home
-            </a>
-            <span class="mx-2 opacity-40">/</span>
-            <span class="text-ink/80">Tag</span>
-        </nav>
-
-        <SectionHeading
-            level="h1"
-            title={`#${tag}`}
-            note={`${filtered.length} ${filtered.length === 1 ? 'post' : 'posts'} tagged`}
-            class="mb-0"
-        />
-
+    <PageHeader
+        title={tag}
+        crumbs={[
+            { label: 'Home', href: '/' },
+            { label: 'All posts', href: '/blog' },
+        ]}
+    >
+        <p class="tabular-nums">
+            {filtered.length} {filtered.length === 1 ? 'post' : 'posts'} tagged “{tag}”.
+        </p>
         {related.length > 0 && (
-            <div class="mt-6 flex flex-wrap items-center gap-2">
-                <span class="eyebrow text-ink/40 text-[0.62rem]">Often appears with</span>
+            <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
+                <span class="text-muted">Often appears with</span>
                 {related.map((t) => (
-                    <a
-                        href={`/tag/${t}`}
-                        class="border-base-300 text-ink/70 hover:border-secondary hover:text-secondary rounded-full border px-3 py-1 text-sm transition-colors"
-                    >
+                    <a href={`/tag/${t}`} class="link-line">
                         {t}
                     </a>
                 ))}
-            </div>
+            </p>
         )}
-    </div>
+    </PageHeader>
 
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((entry) => (
-            <PostCard post={entry} />
-        ))}
-    </div>
+    <section class="on-eclipse pt-14 pb-26">
+        <div class="shell">
+            <PostGrid posts={filtered} id="tag-posts" />
+        </div>
+    </section>
 </Layout>

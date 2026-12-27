@@ -1,22 +1,20 @@
 ---
 import { Image } from 'astro:assets'
-import dayjs from 'dayjs'
-import utc from 'dayjs/plugin/utc'
 import BandHeading from '../components/BandHeading.astro'
+import CategoryColumns from '../components/CategoryColumns.astro'
 import CompareSlider from '../components/CompareSlider.astro'
+import FormattedDate from '../components/FormattedDate.astro'
+import GuideStep from '../components/GuideStep.astro'
+import PostRow from '../components/PostRow.astro'
+import VerdictCard from '../components/VerdictCard.astro'
 import painting from '../data/blog/renovation/multi-tone-painting-works-for-greater-contrast/20180407_123111-1024x576.jpg'
 import { categories, getCategoryBySlug } from '../data/categories'
 import { buyingGuides, diyGuides, featuredVerdicts, renovationSteps } from '../data/homepage'
 import render from '../images/3_concept1_header-topaz-enhance-4x.webp'
 import reality from '../images/36_upload_IMG_20180730_204953_header.jpg'
 import Layout from '../layouts/Layout.astro'
-import { getMoodMeta } from '../lib/post-semantics'
 import { getSiteStats, numberWord } from '../lib/site-stats'
 import { CleanAndSort, getPostUrl, resolvePicks } from '../lib/utils'
-
-// pubDate is midnight UTC, so format in UTC or a build west of Greenwich shows the day before
-dayjs.extend(utc)
-const formatDate = (date: Date, format: string) => dayjs.utc(date).format(format)
 
 const allPosts = await CleanAndSort()
 const { postCount, guideCount, verdictCount, years } = await getSiteStats()
@@ -31,269 +29,161 @@ const verdicts = resolvePicks(allPosts, featuredVerdicts)
 const [feature, ...recent] = allPosts.slice(0, 6)
 // allPosts came through CleanAndSort(), so data.category is already the slug
 const categoryName = (slug: string) => getCategoryBySlug(slug)?.name ?? slug
-const categoryCount = (slug: string) => allPosts.filter((p) => p.data.category === slug).length
 const archiveTitle = `${numberWord(categories.length)} rooms in the archive`
 ---
 
 <Layout
     title="Honest HDB renovation, with receipts"
     description="A Singapore couple's honest HDB/BTO renovation diary, the wins, the regrets, and what each one actually cost, so your first place turns out better than ours did."
-    fullBleed
 >
-    <main class="text-walnut text-[17px] leading-[1.55]">
-        <!-- ============ HERO, the render against the room ============ -->
-        <section class="two-tone-wall pb-24">
-            <div class="shell pt-8 lg:pt-14">
-                <div class="mb-14 flex flex-wrap items-end justify-between gap-x-18 gap-y-8">
-                    <h1 class="type-hero flex-[999_1_min(520px,100%)] text-balance">
-                        What the render promised, what the flat delivered.
-                    </h1>
-                    <div class="max-w-[380px] flex-[1_1_300px] lg:basis-[350px]">
-                        <p>
-                            How we renovated a 4-room HDB flat, and how it has held up since.{' '}
-                            {guideCount} guides to doing it yourself and {verdictCount} verdicts on
-                            what we paid for, written over {numberWord(years)} years.
-                        </p>
-                        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-base">
-                            <a
-                                href="/guides"
-                                class="bg-walnut text-plaster hover:text-lamp inline-flex min-h-12 items-center rounded-full px-6.5 font-medium transition-colors"
-                            >
-                                Start with the guides
-                            </a>
-                            <a
-                                href="/verdicts"
-                                class="hover:text-link-hover underline underline-offset-[5px] transition-colors"
-                            >
-                                Read the verdicts
-                            </a>
-                        </div>
+    <!-- ============ HERO, the render against the room ============ -->
+    <section class="two-tone-wall pb-24">
+        <div class="shell pt-8 lg:pt-14">
+            <div class="mb-14 flex flex-wrap items-end justify-between gap-x-18 gap-y-8">
+                <h1 class="type-hero flex-[999_1_min(520px,100%)] text-balance">
+                    What the render promised, what the flat delivered.
+                </h1>
+                <div class="max-w-[380px] flex-[1_1_300px] lg:basis-[350px]">
+                    <p>
+                        How we renovated a 4-room HDB flat, and how it has held up since.{' '}
+                        {guideCount} guides to doing it yourself and {verdictCount} verdicts on what
+                        we paid for, written over {numberWord(years)} years.
+                    </p>
+                    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-base">
+                        <a href="/guides" class="pill pill-solid">
+                            Start with the guides
+                        </a>
+                        <a href="/verdicts" class="link-line">
+                            Read the verdicts
+                        </a>
                     </div>
                 </div>
+            </div>
+            <figure>
+                <CompareSlider
+                    under={render}
+                    underAlt="3D render of the planned living and dining room, drawn in February 2018"
+                    over={reality}
+                    overAlt="The same living and dining room, finished, in July 2018"
+                    label="Slide between the render and the finished room"
+                />
+                <figcaption class="mt-3.5 flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm">
+                    <span>Left of the line: the 3D render, February 2018</span>
+                    <span>Right of the line: the same room, July 2018. Drag to compare.</span>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- ============ GUIDES, lower wall ============ -->
+    <section id="guides" class="on-eclipse pt-4 pb-26">
+        <div class="shell">
+            <BandHeading
+                title="The renovation, step by step"
+                action={{ href: '/guides', label: `All ${guideCount} guides` }}
+            />
+            <div class="grid gap-x-18 gap-y-10 lg:grid-cols-2">
                 <figure>
-                    <CompareSlider
-                        under={render}
-                        underAlt="3D render of the planned living and dining room, drawn in February 2018"
-                        over={reality}
-                        overAlt="The same living and dining room, finished, in July 2018"
-                        label="Slide between the render and the finished room"
+                    <Image
+                        src={painting}
+                        alt="The empty living room mid-renovation, walls freshly painted white over grey"
+                        widths={[400, 576, 1024]}
+                        sizes="(min-width: 1240px) 520px, (min-width: 1024px) 42vw, 90vw"
+                        class="aspect-square w-full rounded object-cover"
                     />
-                    <figcaption class="mt-3.5 flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm">
-                        <span>Left of the line: the 3D render, February 2018</span>
-                        <span>Right of the line: the same room, July 2018. Drag to compare.</span>
+                    <figcaption class="mt-3.5 text-sm">
+                        April 2018. The two-tone walls are done, the floor is not.
                     </figcaption>
                 </figure>
-            </div>
-        </section>
-
-        <!-- ============ GUIDES, lower wall ============ -->
-        <section id="guides" class="bg-eclipse pt-4 pb-26">
-            <div class="shell">
-                <BandHeading
-                    title="The renovation, step by step"
-                    action={{ href: '/guides', label: `All ${guideCount} guides` }}
-                />
-                <div class="grid gap-x-18 gap-y-10 lg:grid-cols-2">
-                    <figure>
-                        <Image
-                            src={painting}
-                            alt="The empty living room mid-renovation, walls freshly painted white over grey"
-                            widths={[400, 576, 1024]}
-                            sizes="(min-width: 1240px) 520px, (min-width: 1024px) 42vw, 90vw"
-                            class="aspect-square w-full rounded object-cover"
-                        />
-                        <figcaption class="mt-3.5 text-sm">
-                            April 2018. The two-tone walls are done, the floor is not.
-                        </figcaption>
-                    </figure>
-                    <ol class="border-rule-eclipse self-start border-b">
-                        {steps.map(({ label, post }, index) => (
-                            <li class="border-rule-eclipse border-t">
-                                <a
-                                    href={getPostUrl(post)}
-                                    class="hover:text-link-hover grid grid-cols-[2rem_minmax(0,1fr)_auto] items-baseline gap-4 py-4 transition-colors sm:grid-cols-[52px_minmax(0,1fr)_auto]"
-                                >
-                                    <span class="type-numeral text-[30px]">{index + 1}</span>
-                                    <span class="text-[19px] leading-[1.3] font-medium">
-                                        {label}
-                                    </span>
-                                    <span class="text-sm whitespace-nowrap tabular-nums">
-                                        {formatDate(post.data.pubDate, 'MMM YYYY')}
-                                    </span>
-                                </a>
-                            </li>
-                        ))}
-                    </ol>
-                </div>
-                <div class="mt-20 grid gap-x-18 gap-y-12 lg:grid-cols-2">
-                    {shortLists.map(({ title, guides }) => (
-                        <div>
-                            <h3 class="type-subhead mb-4.5">{title}</h3>
-                            <ul class="border-rule-eclipse border-b">
-                                {guides.map(({ label, post }) => (
-                                    <li class="border-rule-eclipse border-t">
-                                        <a
-                                            href={getPostUrl(post)}
-                                            class="hover:text-link-hover block py-3.75 text-lg leading-[1.3] font-medium transition-colors"
-                                        >
-                                            {label}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                <ol class="border-rule self-start border-b">
+                    {steps.map(({ label, post }, index) => (
+                        <GuideStep post={post} label={label} number={index + 1} />
                     ))}
-                </div>
+                </ol>
             </div>
-        </section>
-
-        <!-- ============ VERDICTS, the floor ============ -->
-        <section class="on-walnut py-26">
-            <div class="shell">
-                <BandHeading
-                    title="Verdicts, with the price attached"
-                    action={{ href: '/verdicts', label: `All ${verdictCount} verdicts` }}
-                    ground="walnut"
-                />
-                <div class="grid gap-x-8 gap-y-12 md:grid-cols-3">
-                    {verdicts.map(({ alt, post }) => {
-                        const { image, rating, cost, mood, title, verdict } = post.data
-                        const label = [getMoodMeta(mood)?.cardLabel, cost?.replace(/^~/, 'about ')]
-                            .filter(Boolean)
-                            .join(', ')
-                        return (
-                            <article class="flex flex-col gap-4.5">
-                                {image && (
-                                    <Image
-                                        src={image}
-                                        alt={alt}
-                                        widths={[360, 540, 720]}
-                                        sizes="(min-width: 1240px) 350px, (min-width: 768px) 29vw, 90vw"
-                                        class="aspect-4/5 w-full rounded object-cover"
-                                    />
-                                )}
-                                <div class="border-rule-walnut flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-t pt-4">
-                                    {rating != null && (
-                                        <span class="whitespace-nowrap">
-                                            <span class="type-numeral text-[56px]">
-                                                {rating.toFixed(1)}
-                                            </span>
-                                            <span class="text-on-walnut-muted ml-1.5">/ 5</span>
-                                        </span>
-                                    )}
-                                    <span class="inline-flex items-center gap-2 text-[15px]">
-                                        <span
-                                            class:list={[
-                                                'h-2.5 w-2.5 shrink-0 rounded-full',
-                                                mood === 'positive'
-                                                    ? 'bg-lamp'
-                                                    : 'border-plaster border-2',
-                                            ]}
-                                            aria-hidden="true"
-                                        />
-                                        {label}
-                                    </span>
-                                </div>
-                                <h3 class="text-[21px] leading-[1.25] font-medium tracking-[-0.01em]">
+            <div class="mt-20 grid gap-x-18 gap-y-12 lg:grid-cols-2">
+                {shortLists.map(({ title, guides }) => (
+                    <div>
+                        <h3 class="type-subhead mb-4.5">{title}</h3>
+                        <ul class="border-rule border-b">
+                            {guides.map(({ label, post }) => (
+                                <li class="border-rule border-t">
                                     <a
                                         href={getPostUrl(post)}
-                                        class="hover:text-lamp transition-colors"
+                                        class="hover:text-link-hover block py-3.75 text-lg leading-[1.3] font-medium transition-colors"
                                     >
-                                        {title}
+                                        {label}
                                     </a>
-                                </h3>
-                                <p class="text-on-walnut-muted text-base">{verdict}</p>
-                            </article>
-                        )
-                    })}
-                </div>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ============ LATEST, upper wall again ============ -->
-        <section class="bg-plaster py-26">
-            <div class="shell">
-                <BandHeading
-                    title="Still living in it"
-                    action={{ href: '/blog', label: `All ${postCount} posts` }}
-                />
-                <div class="grid gap-x-18 gap-y-12 lg:grid-cols-2">
-                    <article class="flex flex-col gap-4.5">
-                        {feature.data.image && (
-                            <Image
-                                src={feature.data.image}
-                                alt=""
-                                widths={[400, 576, 1040]}
-                                sizes="(min-width: 1240px) 520px, (min-width: 1024px) 42vw, 90vw"
-                                class="aspect-16/10 w-full rounded object-cover"
-                            />
-                        )}
-                        <span class="text-sm tabular-nums">
-                            {formatDate(feature.data.pubDate, 'D MMMM YYYY')},{' '}
-                            {categoryName(feature.data.category)}
-                        </span>
-                        <h3 class="type-feature">
-                            <a
-                                href={getPostUrl(feature)}
-                                class="hover:text-link-hover transition-colors"
-                            >
-                                {feature.data.title}
-                            </a>
-                        </h3>
-                        <p class="max-w-[46ch]">{feature.data.description}</p>
-                    </article>
-                    <ul class="border-rule-plaster self-start border-b">
-                        {recent.map((post) => (
-                            <li class="border-rule-plaster border-t">
-                                <a
-                                    href={getPostUrl(post)}
-                                    class="hover:text-link-hover grid grid-cols-[88px_minmax(0,1fr)] gap-x-5 py-5.5 transition-colors sm:grid-cols-[112px_minmax(0,1fr)]"
-                                >
-                                    <span class="pt-0.75 text-sm tabular-nums">
-                                        {formatDate(post.data.pubDate, 'D MMM YYYY')}
-                                    </span>
-                                    <span class="flex flex-col gap-1">
-                                        <span class="text-[19px] leading-[1.3] font-medium">
-                                            {post.data.title}
-                                        </span>
-                                        <span class="text-sm">
-                                            {categoryName(post.data.category)}
-                                        </span>
-                                    </span>
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+    <!-- ============ VERDICTS, the floor ============ -->
+    <section class="on-walnut py-26">
+        <div class="shell">
+            <BandHeading
+                title="Verdicts, with the price attached"
+                action={{ href: '/verdicts', label: `All ${verdictCount} verdicts` }}
+            />
+            <div class="grid gap-x-8 gap-y-12 md:grid-cols-3">
+                {verdicts.map(({ alt, post }) => (
+                    <VerdictCard post={post} alt={alt} heading="h3" tall />
+                ))}
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ============ CATEGORIES, lower wall again; the footer is the floor ============ -->
-        <section class="bg-eclipse py-22">
-            <div class="shell">
-                <h2 class="type-section mb-12 first-letter:uppercase">{archiveTitle}</h2>
-                <nav
-                    class="grid gap-x-7 gap-y-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
-                    aria-label="Categories"
-                >
-                    {categories.map((cat) => (
+    <!-- ============ LATEST, upper wall again ============ -->
+    <section class="on-plaster py-26">
+        <div class="shell">
+            <BandHeading
+                title="Still living in it"
+                action={{ href: '/blog', label: `All ${postCount} posts` }}
+            />
+            <div class="grid gap-x-18 gap-y-12 lg:grid-cols-2">
+                <article class="flex flex-col gap-4.5">
+                    {feature.data.image && (
+                        <Image
+                            src={feature.data.image}
+                            alt=""
+                            widths={[400, 576, 1040]}
+                            sizes="(min-width: 1240px) 520px, (min-width: 1024px) 42vw, 90vw"
+                            class="aspect-16/10 w-full rounded object-cover"
+                        />
+                    )}
+                    <span class="text-sm tabular-nums">
+                        <FormattedDate date={feature.data.pubDate} />,{' '}
+                        {categoryName(feature.data.category)}
+                    </span>
+                    <h3 class="type-feature">
                         <a
-                            href={`/${cat.slug}`}
-                            class="border-walnut hover:text-link-hover border-t pt-4 transition-colors"
+                            href={getPostUrl(feature)}
+                            class="hover:text-link-hover transition-colors"
                         >
-                            <span class="flex items-baseline justify-between gap-3">
-                                <span class="type-subhead">{cat.name}</span>
-                                <span class="text-sm whitespace-nowrap tabular-nums">
-                                    {categoryCount(cat.slug)} posts
-                                </span>
-                            </span>
-                            <span class="mt-2.5 block text-[15px] leading-[1.45]">
-                                {cat.description}
-                            </span>
+                            {feature.data.title}
                         </a>
+                    </h3>
+                    <p class="max-w-[46ch]">{feature.data.description}</p>
+                </article>
+                <ul class="border-rule self-start border-b">
+                    {recent.map((post) => (
+                        <PostRow post={post} note={categoryName(post.data.category)} />
                     ))}
-                </nav>
+                </ul>
             </div>
-        </section>
-    </main>
+        </div>
+    </section>
+
+    <!-- ============ CATEGORIES, lower wall again; the footer is the floor ============ -->
+    <section class="on-eclipse py-22">
+        <div class="shell">
+            <h2 class="type-section mb-12 first-letter:uppercase">{archiveTitle}</h2>
+            <CategoryColumns />
+        </div>
+    </section>
 </Layout>

@@ -1,72 +1,56 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import PagefindConfig from 'astro-pagefind/components/PagefindConfig.astro'
-import SectionHeading from '../components/SectionHeading.astro'
+import PageHeader from '../components/PageHeader.astro'
 ---
 
 <Layout
     title="Search HDB Renovation Guides & Honest Reviews"
     description="Search BTOnomics for honest HDB renovation advice, product and vendor reviews, Taobao shopping tips, maintenance guides, and real costs."
 >
-    <div class="mb-8">
-        <SectionHeading level="h1" title="Search" class="mb-4" />
-        <p class="text-ink/65 max-w-xl text-lg">
-            Find a post by room, material, brand, or the mistake you're trying not to repeat.
-        </p>
-    </div>
+    <PageHeader title="Search">
+        <p>Find a post by room, material, brand, or the mistake you're trying not to repeat.</p>
+    </PageHeader>
 
     <!-- astro-pagefind v2: <pagefind-config> bootstraps the @pagefind/component-ui
          web components; we compose them inline for a full-page search experience. -->
     <PagefindConfig />
 
-    <div class="search-page">
-        <pagefind-input
-            class="search-page-input"
-            placeholder="Search posts…"
-            autofocus
-        ></pagefind-input>
-        <pagefind-summary class="search-page-summary"></pagefind-summary>
-        <pagefind-results></pagefind-results>
-    </div>
+    <section class="on-eclipse min-h-[60vh] pt-12 pb-26">
+        <div class="shell">
+            <div class="max-w-[44rem]">
+                <pagefind-input placeholder="Search posts…" autofocus></pagefind-input>
+                <div class="pt-6 pb-4">
+                    <pagefind-summary></pagefind-summary>
+                </div>
+                <pagefind-results></pagefind-results>
+            </div>
+        </div>
+    </section>
 </Layout>
 
 <style is:global>
-    /* Theme the Pagefind component UI with our V3 tokens. */
+    /* Theme the Pagefind component UI from the site's tokens. */
     :root {
         --pf-font: var(--font-body);
-        --pf-text: var(--color-ink);
-        --pf-text-secondary: color-mix(in oklab, var(--color-ink), white 38%);
-        --pf-text-muted: color-mix(in oklab, var(--color-ink), white 55%);
-        --pf-background: var(--color-base-100);
-        --pf-border: var(--color-base-300);
-        --pf-border-focus: var(--color-primary);
-        --pf-hover: var(--color-base-200);
-        --pf-mark: var(--color-primary);
-        --pf-border-radius: 0.8rem;
-        --pf-input-height: 3rem;
-        --pf-input-font-size: 1.05rem;
-        --pf-outline-focus: var(--color-primary);
+        --pf-text: var(--color-walnut);
+        --pf-text-secondary: #54463e;
+        --pf-text-muted: #54463e;
+        --pf-background: var(--color-plaster);
+        --pf-border: transparent;
+        --pf-border-focus: var(--color-walnut);
+        --pf-hover: var(--color-plaster);
+        --pf-mark: #6f4508;
+        --pf-border-radius: 4px;
+        --pf-input-height: 3.5rem;
+        --pf-input-font-size: 1.125rem;
+        --pf-summary-font-size: 0.9375rem;
+        --pf-result-title-font-size: 1.1875rem;
+        --pf-result-excerpt-font-size: 0.9375rem;
+        --pf-outline-focus: var(--color-walnut);
         --pf-outline-width: 2px;
-        --pf-shadow-sm: 0 2px 8px rgba(27, 23, 20, 0.05);
-        --pf-shadow-md: 0 6px 18px rgba(27, 23, 20, 0.08);
-        --pf-shadow-lg: 0 18px 44px rgba(27, 23, 20, 0.16);
-    }
-
-    .search-page {
-        width: 100%;
-        max-width: 42rem;
-    }
-    pagefind-input.search-page-input {
-        width: 100%;
-        max-width: 36rem;
-    }
-    .search-page-summary {
-        display: block;
-        margin-top: 1.5rem;
-    }
-    /* Result titles in the brand heading face */
-    .pf-heading-link {
-        font-family: var(--font-heading);
-        font-weight: 700;
+        --pf-shadow-sm: none;
+        --pf-shadow-md: none;
+        --pf-shadow-lg: none;
     }
 </style>

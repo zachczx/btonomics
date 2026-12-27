@@ -1,10 +1,6 @@
 ---
 import { getSiteStats } from '../lib/site-stats'
 
-interface Props {
-    class?: string
-}
-const { class: className } = Astro.props
 const { startYear } = await getSiteStats()
 const links = [
     { href: '/blog', label: 'All posts' },
@@ -15,31 +11,31 @@ const links = [
 ]
 ---
 
-<footer class:list={['on-walnut py-16', className]}>
+<footer class="on-walnut py-16">
     <div class="shell">
         <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
             <div class="max-w-[420px]">
                 <p class="text-[40px] leading-none font-[250] tracking-[-0.04em] font-stretch-expanded">
                     BTOnomics
                 </p>
-                <p class="text-on-walnut-muted mt-3 text-[15px] leading-relaxed">
+                <p class="text-muted mt-3 text-[15px] leading-relaxed">
                     A Singapore couple’s honest HDB renovation diary, since {startYear}. Nothing
                     here is sponsored.
                 </p>
             </div>
             <nav class="flex flex-wrap gap-x-7 text-[15px]" aria-label="Footer">
                 {links.map((link) => (
-                    <a href={link.href} class="hover:text-lamp py-1.5 transition-colors">
+                    <a href={link.href} class="hover:text-link-hover py-1.5 transition-colors">
                         {link.label}
                     </a>
                 ))}
             </nav>
         </div>
-        <p class="text-on-walnut-muted border-rule-walnut mt-12 border-t pt-6 text-sm">
+        <p class="text-muted border-rule mt-12 border-t pt-6 text-sm">
             ©{' '}
             <a
                 href="https://zixianchen.com"
-                class="hover:text-lamp underline underline-offset-4 transition-colors"
+                class="hover:text-link-hover inline-block underline underline-offset-4 transition-colors"
             >
                 Zixian Chen
             </a>{' '}

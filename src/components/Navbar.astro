@@ -12,7 +12,7 @@ const links = [
 ]
 ---
 
-<header class="bg-plaster text-walnut relative z-50" id="main-navbar">
+<header class="on-plaster relative z-50" id="main-navbar">
     <div class="shell flex items-center justify-between gap-6 py-4 lg:py-5">
         <a
             href="/"
@@ -31,7 +31,7 @@ const links = [
 
         <a
             href="/search"
-            class="border-walnut hover:bg-walnut hover:text-plaster hidden min-h-11 items-center rounded-full border px-5.5 text-[15px] whitespace-nowrap transition-colors lg:inline-flex"
+            class="pill pill-outline hidden min-h-11 px-5.5 text-[15px] font-normal lg:inline-flex"
         >
             Search<span class="hidden xl:inline">&nbsp;{postCount} posts</span>
         </a>
@@ -50,7 +50,7 @@ const links = [
                 class="dropdown-content bg-plaster border-walnut z-[1] mt-2 w-64 rounded border px-5 py-2 text-[17px]"
             >
                 {[...links, { href: '/blog', label: 'All posts' }].map((link) => (
-                    <li class="border-rule-plaster border-b">
+                    <li class="border-rule border-b">
                         <a href={link.href} class="hover:text-link-hover block py-2.5">
                             {link.label}
                         </a>

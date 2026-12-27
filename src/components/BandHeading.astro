@@ -1,23 +1,17 @@
 ---
-// Heading row at the top of a full-bleed homepage band.
+// Heading row at the top of a band.
 interface Props {
     title: string
-    action: { href: string; label: string }
-    /** the band's ground; decides the link's hover colour */
-    ground?: 'light' | 'walnut'
+    action?: { href: string; label: string }
 }
-const { title, action, ground = 'light' } = Astro.props
+const { title, action } = Astro.props
 ---
 
 <div class="mb-14 flex flex-wrap items-baseline justify-between gap-x-12 gap-y-4">
     <h2 class="type-section">{title}</h2>
-    <a
-        href={action.href}
-        class:list={[
-            'text-base underline underline-offset-[5px] transition-colors',
-            ground === 'walnut' ? 'hover:text-lamp' : 'hover:text-link-hover',
-        ]}
-    >
-        {action.label}
-    </a>
+    {action && (
+        <a href={action.href} class="link-line text-base">
+            {action.label}
+        </a>
+    )}
 </div>
