@@ -1,0 +1,138 @@
+---
+// The numbered renovation steps beside one photo, which changes to the step being looked at:
+// the one pointed at or focused, or, where the photo is pinned above the list or there is no
+// mouse, the one scrolling past. Without JavaScript it is the list with the first photo.
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+import type { StepPick } from '../data/homepage'
+import GuideStep from './GuideStep.astro'
+
+interface Props {
+    steps: (StepPick & { post: CollectionEntry<'blog'> })[]
+}
+const { steps } = Astro.props
+const isFirst = (index: number) => (index === 0 ? '' : undefined)
+---
+
+<div class="group/steps flex flex-col gap-x-18 lg:grid lg:grid-cols-2" data-steps>
+    {/* Pinned below lg. The photo is capped at 36% of the screen so the step at the 60% line
+        (see the script) is always clear of it; the grey ground hides rows passing beneath. */}
+    <figure class="bg-eclipse top-0 z-10 pt-3 pb-4 max-lg:[@media(min-height:480px)]:group-data-ready/steps:sticky lg:p-0">
+        <div class="bg-rule grid overflow-hidden rounded">
+            {/* lg sizes allow for the square crop: a 16:9 photo is drawn 1.8 times as wide */}
+            {steps.map(({ photo, alt, position }, index) => (
+                <Image
+                    src={photo}
+                    alt={alt}
+                    widths={[400, 576, 768, 1024]}
+                    sizes="(min-width: 1024px) 925px, 90vw"
+                    class="frame aspect-16/10 max-h-[36svh] w-full object-cover lg:aspect-square lg:max-h-none"
+                    style={position && `object-position: ${position}`}
+                    data-frame={index + 1}
+                    data-current={isFirst(index)}
+                />
+            ))}
+        </div>
+        <figcaption class="mt-3 grid text-sm lg:mt-3.5">
+            {steps.map(({ caption }, index) => (
+                <span class="frame" data-frame={index + 1} data-current={isFirst(index)}>
+                    {caption}
+                </span>
+            ))}
+        </figcaption>
+    </figure>
+    <ol class="border-rule border-b lg:self-start">
+        {steps.map(({ label, post }, index) => (
+            <GuideStep post={post} label={label} number={index + 1} current={index === 0} />
+        ))}
+    </ol>
+</div>
+
+<style>
+    /* All photos and captions share one cell, so the box never changes size. */
+    .frame {
+        grid-area: 1 / 1;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            opacity 250ms ease-out,
+            visibility 0s 250ms;
+    }
+    .frame[data-current] {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 250ms ease-out;
+    }
+    /* captions would overlap mid-fade */
+    figcaption .frame,
+    figcaption .frame[data-current] {
+        transition: none;
+    }
+    /* lazy images with no box are not fetched, so the other seven wait until the list is on screen */
+    [data-steps]:not([data-ready]) img:not([data-current]) {
+        display: none;
+    }
+</style>
+
+<script>
+    let cleanup: AbortController | null = null
+
+    function setupSteps(root: HTMLElement, signal: AbortSignal) {
+        const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'))
+        const frames = Array.from(root.querySelectorAll<HTMLElement>('[data-frame]'))
+        const show = (step?: string) => {
+            rows.forEach((row) => row.toggleAttribute('data-current', row.dataset.step === step))
+            frames.forEach((f) => f.toggleAttribute('data-current', f.dataset.frame === step))
+        }
+
+        // One driver at a time: scrolling where the photo is pinned or there is no mouse,
+        // the pointer otherwise. Keyboard focus always wins.
+        const scrollDriven = window.matchMedia('(max-width: 1023px), (hover: none)')
+        let passing = '1'
+        const followScroll = () => {
+            if (scrollDriven.matches && !root.querySelector(':focus-visible')) show(passing)
+        }
+
+        rows.forEach((row) => {
+            row.addEventListener('pointerenter', () => {
+                if (!scrollDriven.matches) show(row.dataset.step)
+            })
+            row.addEventListener('focusin', () => {
+                if (row.querySelector(':focus-visible')) show(row.dataset.step)
+            })
+        })
+        scrollDriven.addEventListener('change', followScroll, { signal })
+
+        const line = new IntersectionObserver(
+            (entries) => {
+                const row = entries.find((entry) => entry.isIntersecting)?.target
+                if (!(row instanceof HTMLElement)) return
+                passing = row.dataset.step ?? passing
+                followScroll()
+            },
+            { rootMargin: '-60% 0px -40% 0px' },
+        )
+        rows.forEach((row) => line.observe(row))
+
+        const arrival = new IntersectionObserver((entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return
+            root.toggleAttribute('data-ready', true)
+            arrival.disconnect()
+        })
+        arrival.observe(root)
+
+        signal.addEventListener('abort', () => {
+            line.disconnect()
+            arrival.disconnect()
+        })
+    }
+
+    document.addEventListener('astro:page-load', () => {
+        cleanup?.abort()
+        cleanup = new AbortController()
+        const { signal } = cleanup
+        document
+            .querySelectorAll<HTMLElement>('[data-steps]')
+            .forEach((root) => setupSteps(root, signal))
+    })
+</script>

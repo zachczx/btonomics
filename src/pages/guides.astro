@@ -1,8 +1,8 @@
 ---
 import BandHeading from '../components/BandHeading.astro'
-import GuideStep from '../components/GuideStep.astro'
 import PageHeader from '../components/PageHeader.astro'
 import PostGrid from '../components/PostGrid.astro'
+import RenovationSteps from '../components/RenovationSteps.astro'
 import { renovationSteps } from '../data/homepage'
 import Layout from '../layouts/Layout.astro'
 import { CleanAndSort, isGuidePost, resolvePicks } from '../lib/utils'
@@ -24,14 +24,10 @@ const steps = resolvePicks(allPosts, renovationSteps)
         <p class="mt-3 text-[15px] tabular-nums">{guides.length} guides</p>
     </PageHeader>
 
-    <section class="on-eclipse pt-14 pb-26">
+    <section id="steps" class="on-eclipse pt-14 pb-26">
         <div class="shell">
             <BandHeading title="Renovation, step by step" />
-            <ol class="grid gap-x-18 lg:grid-flow-col lg:grid-cols-2 lg:grid-rows-4 [&>:last-child]:border-b lg:[&>:nth-child(4)]:border-b">
-                {steps.map(({ label, post }, index) => (
-                    <GuideStep post={post} label={label} number={index + 1} />
-                ))}
-            </ol>
+            <RenovationSteps steps={steps} />
         </div>
     </section>
 
