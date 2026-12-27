@@ -1,16 +1,16 @@
 export const MOOD_META = {
     positive: {
-        cardLabel: 'Win',
-        articleLabel: 'A win',
-        filterLabel: 'Wins',
+        cardLabel: 'Worth it',
+        articleLabel: 'Worth it',
+        filterLabel: 'Worth it',
         textClass: 'text-wintext',
         dotClass: 'bg-secondary',
         badgeClass: 'bg-success/12 text-wintext',
     },
     negative: {
-        cardLabel: 'Fail',
+        cardLabel: 'Regret',
         articleLabel: 'A regret',
-        filterLabel: 'Fails',
+        filterLabel: 'Regrets',
         textClass: 'text-failtext',
         dotClass: 'bg-error',
         badgeClass: 'bg-error/12 text-failtext',

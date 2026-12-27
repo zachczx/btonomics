@@ -45,6 +45,6 @@ const { title, description, fullBleed = false } = Astro.props
                 </div>
             </div>
         )}
-        <Footer />
+        <Footer class={fullBleed ? undefined : 'mt-20'} />
     </body>
 </html>

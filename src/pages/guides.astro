@@ -1,0 +1,26 @@
+---
+import PostGrid from '../components/PostGrid.astro'
+import SectionHeading from '../components/SectionHeading.astro'
+import Layout from '../layouts/Layout.astro'
+import { CleanAndSort, isGuidePost } from '../lib/utils'
+
+const guides = (await CleanAndSort()).filter(isGuidePost)
+---
+
+<Layout
+    title="HDB Renovation & BTO Home Guides"
+    description="Every how-to from our 4-room HDB flat in one place, from choosing a contractor and flooring to shipping from Taobao, DIY installs, and cleaning."
+>
+    <div class="mb-10">
+        <SectionHeading level="h1" title="The guides" class="mb-4" />
+        <p class="text-base-content/70 max-w-2xl text-lg">
+            How we did it, and how you can: planning the renovation, buying for the flat, and the
+            jobs you can do yourself.
+        </p>
+        <p class="ledger text-base-content/70 mt-6 text-sm">
+            <strong class="text-base-content text-lg font-extrabold">{guides.length}</strong> guides
+        </p>
+    </div>
+
+    <PostGrid posts={guides} sortable id="guides" />
+</Layout>

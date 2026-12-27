@@ -83,6 +83,33 @@ export function getCategorySlug(categoryName: string): string {
     return key.replace(/\s+/g, '-')
 }
 
+/** Root-relative URL of a post, whether or not CleanAndSort() has rewritten its category. */
+export function getPostUrl(post: CollectionEntry<'blog'>): string {
+    return `/${getCategorySlug(post.data.category)}/${post.data.slug || post.id}`
+}
+
+/** Tags are case-sensitive; this is the one that marks a how-to post. */
+export const GUIDE_TAG = 'Guide'
+
+export function isGuidePost(post: CollectionEntry<'blog'>): boolean {
+    return post.data.tags?.includes(GUIDE_TAG) ?? false
+}
+
+/**
+ * Pair each curated pick with its post, in order. Throws when a slug is missing,
+ * so renaming or deleting a featured post fails the build instead of dropping it.
+ */
+export function resolvePicks<T extends { slug: string }>(
+    posts: CollectionEntry<'blog'>[],
+    picks: readonly T[],
+) {
+    return picks.map((pick) => {
+        const post = posts.find((p) => p.data.slug === pick.slug)
+        if (!post) throw new Error(`Curated post "${pick.slug}" is not in the blog collection`)
+        return { ...pick, post }
+    })
+}
+
 export async function CleanAndSort() {
     const posts = await getCollection('blog')
 

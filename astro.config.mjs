@@ -56,6 +56,9 @@ export default defineConfig({
     build: {
         format: 'file', // 'file' is needed for Pagefind to work
     },
+    // The v7 default ('jsx') drops line breaks next to elements, which glued words together
+    // ("16verdicts"). `true` compresses without changing what is rendered.
+    compressHTML: true,
     site: 'https://btonomics.com',
     // Retired the tag-driven "topical" categories — keep old indexed/linked URLs
     // alive by redirecting each to its closest surviving category.
