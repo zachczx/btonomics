@@ -16,7 +16,7 @@ const steps = resolvePicks(allPosts, renovationSteps)
     title="HDB Renovation & BTO Home Guides"
     description="Every how-to from our 4-room HDB flat in one place, from choosing a contractor and flooring to shipping from Taobao, DIY installs, and cleaning."
 >
-    <PageHeader title="The guides" fan>
+    <PageHeader title="Guides" fan>
         <p>
             How we did it, and how you can: planning the renovation, buying for the flat, and the
             jobs you can do yourself.
@@ -26,7 +26,7 @@ const steps = resolvePicks(allPosts, renovationSteps)
 
     <section class="on-eclipse pt-14 pb-26">
         <div class="shell">
-            <BandHeading title="The renovation, step by step" />
+            <BandHeading title="Renovation, step by step" />
             <ol class="grid gap-x-18 lg:grid-flow-col lg:grid-cols-2 lg:grid-rows-4 [&>:last-child]:border-b lg:[&>:nth-child(4)]:border-b">
                 {steps.map(({ label, post }, index) => (
                     <GuideStep post={post} label={label} number={index + 1} />
