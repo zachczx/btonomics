@@ -71,6 +71,8 @@ Search uses **astro-pagefind**. The index is generated only during `pnpm build`,
 
 **Shared pieces.** `PostGrid` lists posts as `PostCard`, or as `VerdictCard` (rating first) with `card="verdict"`; `PostRow` is the text-only row; `MoodMark` draws the verdict marker, whose three shapes differ as well as their colours; `ReviewSummary` is the walnut verdict panel in a review; `Prose` styles MDX. Dates are absolute because the site is static. daisyUI is only used for the mobile menu's dropdown.
 
+**Fixtures.** `src/components/fixtures/` holds 3D renders of real things in the flat, hung where they would be in a room. The walnut ceiling fan (`CeilingFan`, a looping video) is the site's signature: it hangs in the header of the main pages (`fan` on `PageHeader`: Guides, Verdicts, every post, About), in the right column on desktop and on top on phones, and on the 404. The living room track lights (`TrackLights`) top homepage bands: white on a dark band, black on a light one. Leave the fan off posts, categories and tags, and don't add other objects. They are modelled from the owner's photos in `design/fixtures/`, which says how to render them again; the site ships only the images and video. No clipart, and never a background pattern.
+
 **Whitespace.** `astro.config.mjs` sets `compressHTML: true` on purpose. Astro 7's default (`'jsx'`) drops line breaks next to elements, so `<strong>{n}</strong>` followed by text on the next line would render with no space.
 
 ### Icons

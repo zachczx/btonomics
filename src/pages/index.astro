@@ -7,6 +7,7 @@ import FormattedDate from '../components/FormattedDate.astro'
 import GuideStep from '../components/GuideStep.astro'
 import PostRow from '../components/PostRow.astro'
 import VerdictCard from '../components/VerdictCard.astro'
+import TrackLights from '../components/fixtures/TrackLights.astro'
 import painting from '../data/blog/renovation/multi-tone-painting-works-for-greater-contrast/20180407_123111-1024x576.jpg'
 import { categories, getCategoryBySlug } from '../data/categories'
 import { buyingGuides, diyGuides, featuredVerdicts, renovationSteps } from '../data/homepage'
@@ -124,8 +125,9 @@ const archiveTitle = `${numberWord(categories.length)} rooms in the archive`
     </section>
 
     <!-- ============ VERDICTS, the floor ============ -->
-    <section class="on-walnut py-26">
+    <section class="on-walnut pb-26">
         <div class="shell">
+            <TrackLights tone="white" class="mb-16" />
             <BandHeading
                 title="Verdicts, with the price attached"
                 action={{ href: '/verdicts', label: `All ${verdictCount} verdicts` }}
@@ -139,8 +141,9 @@ const archiveTitle = `${numberWord(categories.length)} rooms in the archive`
     </section>
 
     <!-- ============ LATEST, upper wall again ============ -->
-    <section class="on-plaster py-26">
+    <section class="on-plaster pb-26">
         <div class="shell">
+            <TrackLights tone="black" class="mb-16" />
             <BandHeading
                 title="Still living in it"
                 action={{ href: '/blog', label: `All ${postCount} posts` }}

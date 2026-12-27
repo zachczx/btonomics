@@ -1,0 +1,33 @@
+---
+// The living room track lights: white on a dark band, black on a light one.
+// Put it at the very top of the band, so the edge reads as the ceiling.
+import { Image } from 'astro:assets'
+import blackLeft from '../../images/fixtures/spot-black-left.webp'
+import blackMid from '../../images/fixtures/spot-black-mid.webp'
+import blackRight from '../../images/fixtures/spot-black-right.webp'
+import whiteLeft from '../../images/fixtures/spot-white-left.webp'
+import whiteMid from '../../images/fixtures/spot-white-mid.webp'
+import whiteRight from '../../images/fixtures/spot-white-right.webp'
+
+interface Props {
+    tone: 'white' | 'black'
+    class?: string
+}
+const { tone, class: className } = Astro.props
+const spots =
+    tone === 'white' ? [whiteLeft, whiteMid, whiteRight] : [blackLeft, blackMid, blackRight]
+---
+
+<div
+    class:list={[
+        'flex justify-around border-t-7',
+        // the rail, matched to the rendered mounts
+        tone === 'white' ? 'border-[#dcdad8]' : 'border-[#242220]',
+        className,
+    ]}
+    aria-hidden="true"
+>
+    {spots.map((spot) => (
+        <Image src={spot} alt="" width={96} densities={[1, 2, 3]} class="-mt-0.5 w-18 lg:w-24" />
+    ))}
+</div>
