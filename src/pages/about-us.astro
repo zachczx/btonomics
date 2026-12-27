@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Prose from '../components/Prose.astro'
+import StaggeredPhotos from '../components/StaggeredPhotos.astro'
 import PageHeader from '../components/PageHeader.astro'
 import aboutPic from '../images/20161126_105337.webp'
 import floorPlan from '../data/blog/renovation/our-clean-bto-home-design/concept0.5.png'
@@ -99,6 +100,13 @@ import { Picture } from 'astro:assets'
                     class: 'w-full min-[1590px]:max-w-[500px] min-[1590px]:justify-self-end',
                 }}
             />
+        </div>
+    </section>
+
+    <section class="on-eclipse py-20">
+        <div class="shell">
+            <h2 class="type-section mb-14">Around the flat</h2>
+            <StaggeredPhotos />
         </div>
     </section>
 </Layout>
