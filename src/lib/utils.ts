@@ -88,6 +88,23 @@ export function getPostUrl(post: CollectionEntry<'blog'>): string {
     return `/${getCategorySlug(post.data.category)}/${post.data.slug || post.id}`
 }
 
+/**
+ * Diary number of each post: 1 is the oldest. For display only, never for URLs,
+ * because adding a back-dated post or deleting one renumbers everything after it.
+ * Always pass the whole collection, or the numbers will differ between pages.
+ */
+export function getPostNumbers(posts: CollectionEntry<'blog'>[]): Map<string, number> {
+    const ordered = [...posts].sort(
+        (a, b) =>
+            a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id, 'en'),
+    )
+    return new Map(ordered.map((post, index) => [post.id, index + 1]))
+}
+
+/** How a diary number is written, and the id of its row on /blog. */
+export const formatPostNumber = (number: number) => `No. ${number}`
+export const getPostNumberId = (number: number) => `no-${number}`
+
 /** Tags are case-sensitive; this is the one that marks a how-to post. */
 export const GUIDE_TAG = 'Guide'
 

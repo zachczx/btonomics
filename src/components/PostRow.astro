@@ -1,28 +1,50 @@
 ---
+import type { HTMLAttributes } from 'astro/types'
 import type { CollectionEntry } from 'astro:content'
-import { getPostUrl } from '../lib/utils'
+import { formatPostNumber, getPostUrl } from '../lib/utils'
 import FormattedDate from './FormattedDate.astro'
 
 // One line in a list of posts. Goes inside a <ul class="border-rule border-b">.
-interface Props {
+// With a number it is a row of the timeline on /blog. id and data-* land on the <li>.
+interface Props extends HTMLAttributes<'li'> {
     post: CollectionEntry<'blog'>
     /** small line under the title; use the slot instead for markup */
     note?: string
+    /** diary number, from getPostNumbers() */
+    number?: number
+    dateFormat?: string
+    /** last column of a numbered row; joins the small line below lg */
+    end?: string
 }
-const { post, note } = Astro.props
+const { post, note, number, dateFormat = 'D MMM YYYY', end, ...rest } = Astro.props
+const numbered = number != null
 ---
 
-<li class="border-rule border-t">
+<li class="border-rule border-t" {...rest}>
     <a
         href={getPostUrl(post)}
-        class="hover:text-link-hover grid grid-cols-[88px_minmax(0,1fr)] gap-x-5 py-5 transition-colors sm:grid-cols-[112px_minmax(0,1fr)]"
+        class:list={[
+            'hover:text-link-hover grid gap-x-5 py-5 transition-colors',
+            numbered
+                ? 'gap-y-1 lg:grid-cols-[52px_52px_minmax(0,1fr)_88px]'
+                : 'grid-cols-[88px_minmax(0,1fr)] sm:grid-cols-[112px_minmax(0,1fr)]',
+        ]}
     >
-        <FormattedDate date={post.data.pubDate} format="D MMM YYYY" class="pt-0.75 text-sm" />
+        {numbered ? (
+            <span class="flex gap-x-4 text-sm lg:contents">
+                <span class="text-muted tabular-nums lg:pt-0.75">{formatPostNumber(number)}</span>
+                <FormattedDate date={post.data.pubDate} format={dateFormat} class="lg:pt-0.75" />
+            </span>
+        ) : (
+            <FormattedDate date={post.data.pubDate} format={dateFormat} class="pt-0.75 text-sm" />
+        )}
         <span class="flex flex-col gap-1">
             <span class="text-[19px] leading-[1.3] font-medium">{post.data.title}</span>
-            <span class="text-sm">
+            <span class:list={['text-sm', numbered && 'flex flex-wrap gap-x-4']}>
                 <slot>{note}</slot>
+                {end && <span class="lg:hidden">{end}</span>}
             </span>
         </span>
+        {end && <span class="hidden pt-0.75 text-right text-sm lg:block">{end}</span>}
     </a>
 </li>

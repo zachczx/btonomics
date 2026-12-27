@@ -3,14 +3,37 @@ import Layout from '../layouts/Layout.astro'
 import MoodMark from '../components/MoodMark.astro'
 import PageHeader from '../components/PageHeader.astro'
 import PostRow from '../components/PostRow.astro'
-import { categories } from '../data/categories'
+import { categories, getCategoryBySlug } from '../data/categories'
 import { formatCost } from '../lib/post-semantics'
-import { CleanAndSort, FilterCleanSort } from '../lib/utils'
+import { CleanAndSort, getPostNumberId, getPostNumbers } from '../lib/utils'
 
 const allPosts = await CleanAndSort()
-const sections = categories
-    .map((cat) => ({ cat, posts: FilterCleanSort(allPosts, cat.slug) }))
-    .filter(({ posts }) => posts.length > 0)
+const numbers = getPostNumbers(allPosts)
+// by number, not date, so posts from the same day still count down
+const entries = allPosts
+    .map((post) => ({ post, number: numbers.get(post.id)! }))
+    .sort((a, b) => b.number - a.number)
+const years = [...new Set(entries.map(({ post }) => post.data.pubDate.getUTCFullYear()))].map(
+    (year) => ({
+        year,
+        rows: entries.filter(({ post }) => post.data.pubDate.getUTCFullYear() === year),
+    }),
+)
+
+const topics = [
+    { value: 'all', label: 'All', count: entries.length },
+    ...categories.map(({ slug, name }) => ({
+        value: slug,
+        label: name,
+        count: entries.filter(({ post }) => post.data.category === slug).length,
+    })),
+]
+const orders = [
+    { value: 'newest', label: 'Newest first' },
+    { value: 'oldest', label: 'Oldest first' },
+]
+const button =
+    'hover:text-link-hover aria-pressed:bg-walnut aria-pressed:text-plaster min-h-11 cursor-pointer rounded-full px-4 transition-colors'
 ---
 
 <Layout
@@ -18,29 +41,166 @@ const sections = categories
     description="Browse every BTOnomics post about HDB renovation, honest product reviews, budget shopping, home maintenance, and lessons from our 4-room BTO."
 >
     <PageHeader title="Every post" fan>
-        <p>The whole renovation diary, wins, regrets, and receipts, sorted by topic.</p>
-        <p class="mt-3 text-[15px] tabular-nums">{allPosts.length} posts and counting</p>
+        <p>The whole renovation diary, wins, regrets, and receipts, in the order it happened.</p>
+        <p class="mt-3 text-[15px] tabular-nums">{entries.length} posts and counting</p>
+        <nav
+            slot="below"
+            class="flex flex-wrap gap-x-4 text-base tabular-nums sm:gap-x-6"
+            aria-label="Jump to a year"
+        >
+            {years.map(({ year }) => (
+                <a href={`#y${year}`} class="link-line py-2" data-year-link={year}>
+                    {year}
+                </a>
+            ))}
+        </nav>
     </PageHeader>
 
-    {/* the wall repeats: grey, plaster, grey, down to the walnut footer */}
-    {sections.map(({ cat, posts }, index) => (
-        <section class:list={['py-20', index % 2 === 0 ? 'on-eclipse' : 'on-plaster']}>
-            <div class="shell grid gap-x-18 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-                <div>
-                    <h2 class="type-section">{cat.name}</h2>
-                    <p class="mt-4 max-w-[36ch] text-base">{cat.description}</p>
-                    <a href={`/${cat.slug}`} class="link-line mt-4 inline-block text-base">
-                        {posts.length} {posts.length === 1 ? 'post' : 'posts'}, with photos
-                    </a>
-                </div>
-                <ul class="border-rule self-start border-b">
-                    {posts.map((post) => (
-                        <PostRow post={post}>
-                            <MoodMark mood={post.data.mood} suffix={formatCost(post.data.cost)} />
-                        </PostRow>
+    <section class="on-eclipse pt-12 pb-26">
+        <div class="shell" data-timeline>
+            {/* Invisible, not hidden, until the script runs: a row linked to by number would
+                otherwise move after the browser had scrolled to it. */}
+            <div
+                class="noscript:hidden invisible mb-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 text-[15px] tabular-nums"
+                data-controls
+            >
+                <div class="-ml-4 flex flex-wrap" role="group" aria-label="Filter by topic">
+                    {topics.map(({ value, label, count }) => (
+                        <button
+                            type="button"
+                            data-topic={value}
+                            aria-pressed={value === 'all' ? 'true' : 'false'}
+                            class={button}
+                        >
+                            {label} {count}
+                        </button>
                     ))}
-                </ul>
+                </div>
+                <div class="-mx-4 flex flex-wrap" role="group" aria-label="Order">
+                    {orders.map(({ value, label }) => (
+                        <button
+                            type="button"
+                            data-order={value}
+                            aria-pressed={value === 'newest' ? 'true' : 'false'}
+                            class={button}
+                        >
+                            {label}
+                        </button>
+                    ))}
+                </div>
             </div>
-        </section>
-    ))}
+
+            <div class="space-y-16" data-years>
+                {years.map(({ year, rows }) => (
+                    <div
+                        id={`y${year}`}
+                        class="border-rule grid gap-x-18 gap-y-6 border-t lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
+                        data-year={year}
+                    >
+                        <div class="pt-4 lg:sticky lg:top-4 lg:self-start">
+                            <h2 class="type-section tabular-nums">{year}</h2>
+                            <p class="mt-2 text-[15px] tabular-nums" data-count>
+                                {rows.length} {rows.length === 1 ? 'post' : 'posts'}
+                            </p>
+                        </div>
+                        {/* from lg the first row's rule lies on the year's own */}
+                        <ul class="lg:-mt-px">
+                            {rows.map(({ post, number }) => (
+                                <PostRow
+                                    post={post}
+                                    number={number}
+                                    dateFormat="D MMM"
+                                    end={getCategoryBySlug(post.data.category)?.name}
+                                    id={getPostNumberId(number)}
+                                    data-category={post.data.category}
+                                >
+                                    <MoodMark
+                                        mood={post.data.mood}
+                                        suffix={formatCost(post.data.cost)}
+                                    />
+                                </PostRow>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
 </Layout>
+
+<script>
+    let cleanup: AbortController | null = null
+
+    function setupTimeline(root: HTMLElement, signal: AbortSignal) {
+        const list = root.querySelector<HTMLElement>('[data-years]')!
+        const groups = Array.from(list.children) as HTMLElement[]
+        const topicButtons = Array.from(root.querySelectorAll<HTMLElement>('[data-topic]'))
+        const orderButtons = Array.from(root.querySelectorAll<HTMLElement>('[data-order]'))
+
+        function press(buttons: HTMLElement[], pressed?: HTMLElement) {
+            buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === pressed)))
+        }
+
+        function filter(topic: string) {
+            press(
+                topicButtons,
+                topicButtons.find((b) => b.dataset.topic === topic),
+            )
+            groups.forEach((group) => {
+                let shown = 0
+                group.querySelectorAll<HTMLElement>('[data-category]').forEach((row) => {
+                    row.hidden = topic !== 'all' && row.dataset.category !== topic
+                    if (!row.hidden) shown++
+                })
+                group.hidden = shown === 0
+                group.querySelector('[data-count]')!.textContent =
+                    `${shown} ${shown === 1 ? 'post' : 'posts'}`
+                const link = document.querySelector<HTMLElement>(
+                    `[data-year-link="${group.dataset.year}"]`,
+                )
+                if (link) link.hidden = group.hidden
+            })
+        }
+
+        // Moves the elements themselves, so tabbing and screen readers follow the new order.
+        function reverse() {
+            list.append(...Array.from(list.children).reverse())
+            groups.forEach((group) => {
+                const rows = group.querySelector('ul')!
+                rows.append(...Array.from(rows.children).reverse())
+            })
+        }
+
+        topicButtons.forEach((button) =>
+            button.addEventListener('click', () => filter(button.dataset.topic ?? 'all')),
+        )
+        orderButtons.forEach((button) =>
+            button.addEventListener('click', () => {
+                if (button.getAttribute('aria-pressed') === 'true') return
+                press(orderButtons, button)
+                reverse()
+            }),
+        )
+
+        // a link to a row the filter is hiding
+        window.addEventListener(
+            'hashchange',
+            () => {
+                const target = document.getElementById(location.hash.slice(1))
+                if (!target?.closest('[hidden]')) return
+                filter('all')
+                target.scrollIntoView()
+            },
+            { signal },
+        )
+
+        root.querySelector('[data-controls]')!.classList.remove('invisible')
+    }
+
+    document.addEventListener('astro:page-load', () => {
+        cleanup?.abort()
+        cleanup = new AbortController()
+        const root = document.querySelector<HTMLElement>('[data-timeline]')
+        if (root) setupTimeline(root, cleanup.signal)
+    })
+</script>
