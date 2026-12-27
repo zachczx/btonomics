@@ -1,0 +1,73 @@
+---
+// On the posts that are numbered renovation steps: where this one falls in the eight,
+// and the steps on either side. The last step leads on to the finished flat.
+import { Image } from 'astro:assets'
+import { getCollection } from 'astro:content'
+import { finishedFlat, renovationSteps } from '../data/homepage'
+import { getPostUrl, resolvePicks } from '../lib/utils'
+import BandHeading from './BandHeading.astro'
+
+interface Props {
+    /** 1-based */
+    step: number
+}
+const { step } = Astro.props
+const posts = await getCollection('blog')
+const steps = resolvePicks(posts, renovationSteps)
+const [finished] = resolvePicks(posts, [finishedFlat])
+const neighbours = [
+    { term: 'Before this', pick: steps[step - 2] },
+    { term: step === steps.length ? 'How it turned out' : 'Next', pick: steps[step] ?? finished },
+].filter(({ pick }) => pick)
+---
+
+<nav id="steps" aria-label="Renovation steps">
+    <BandHeading
+        title={`Renovation, step ${step} of ${steps.length}`}
+        action={{ href: '/guides#steps', label: 'See all the steps' }}
+    />
+
+    <ol class="grid grid-cols-8 gap-x-1.5 lg:gap-x-3">
+        {steps.map(({ label, post }, index) => (
+            <li>
+                <a
+                    href={getPostUrl(post)}
+                    aria-current={index + 1 === step ? 'page' : undefined}
+                    class:list={[
+                        'hover:text-link-hover block min-h-11 border-t-4 pt-2.5 text-sm leading-[1.35] transition-colors aria-[current=page]:font-semibold',
+                        index < step ? 'border-walnut' : 'border-rule',
+                    ]}
+                >
+                    <span class="lg:hidden" aria-hidden="true">
+                        {index + 1}
+                    </span>
+                    <span class="max-lg:sr-only">{label}</span>
+                </a>
+            </li>
+        ))}
+    </ol>
+
+    <div class="mt-12 grid gap-x-18 gap-y-8 lg:grid-cols-2">
+        {neighbours.map(({ term, pick }) => (
+            <a
+                href={getPostUrl(pick.post)}
+                class="hover:text-link-hover grid grid-cols-[112px_minmax(0,1fr)] items-center gap-x-6 transition-colors sm:grid-cols-[200px_minmax(0,1fr)]"
+            >
+                <Image
+                    src={pick.photo}
+                    alt=""
+                    width={400}
+                    height={300}
+                    fit="cover"
+                    widths={[200, 400]}
+                    sizes="(min-width: 640px) 200px, 112px"
+                    class="aspect-4/3 w-full rounded object-cover"
+                />
+                <span>
+                    <span class="block text-[15px]">{term}</span>
+                    <span class="type-subhead mt-1 block">{pick.label}</span>
+                </span>
+            </a>
+        ))}
+    </div>
+</nav>

@@ -45,10 +45,10 @@ There is **one** browse axis: the `category` string in each post's frontmatter �
 
 ### Routes
 
-- `/` (`pages/index.astro`) — hero with the render/photo `<CompareSlider>`, guides (eight numbered steps plus two short lists), three verdicts, latest 6 posts, category columns. The guides and verdicts are hand-picked in `src/data/homepage.ts`; `resolvePicks()` fails the build if a slug there no longer exists.
+- `/` (`pages/index.astro`) — hero with the render/photo `<CompareSlider>`, guides (eight numbered steps plus two short lists), three verdicts, latest 6 posts, category columns. The guides and verdicts are hand-picked in `src/data/homepage.ts`; `resolvePicks()` fails the build if a slug there no longer exists. Each step also carries its own photo and caption there, because several of those posts have memes for covers.
 - `/guides` — the main way into the site: the numbered renovation steps, then every post tagged `Guide` (case-sensitive) in a sortable `<PostGrid>`.
 - `/[category]/` — one of the 5 category listings: page header, sortable `<PostGrid>`, then the other categories.
-- `/[category]/[id]` — a post; `id` is the post `slug`. Renders MDX `<Content />` inside `<Prose>` with a sticky `<TableOfContents>` (plus a collapsible mobile TOC) built from `render()` headings, a byline read-time estimate, and a "Keep reading" related-posts grid (`getRelatedPosts`).
+- `/[category]/[id]` — a post; `id` is the post `slug`. Renders MDX `<Content />` inside `<Prose>` with a sticky `<TableOfContents>` (plus a collapsible mobile TOC) built from `render()` headings, a byline read-time estimate, and a related-posts grid (`getRelatedPosts`). The eight renovation-step posts also link to a `<StepNav>` above that grid: where the post falls in the eight, and the steps either side.
 - `/verdicts` — cross-category hub of every post carrying review data (`verdict`, `recommend`, `rating`, `cost`, `pros`, or `cons`); `<PostGrid>` with sort + All/Worth it/Lessons/Regrets filter, defaulting to highest-rated, shown as verdict cards.
 - `/tag/[tag]` — posts for a tag, with a "often appears with" related-tags row (`getRelatedTags`).
 - `/blog`, `/about-us`, `/search`.
@@ -69,7 +69,9 @@ Search uses **astro-pagefind**. The index is generated only during `pnpm build`,
 
 **Type.** One family, **Figtree** variable (weights 300 to 900, no width axis), self-hosted via `@fontsource-variable/figtree`. Display text is large and light; weight goes up as size comes down. Use the role utilities: `type-hero`, `type-page`, `type-article` (post titles), `type-section`, `type-feature`, `type-subhead`, `type-numeral`. No uppercase labels, eyebrows or monospace. Headings that name a section skip the article: "Guides", not "The guides".
 
-**Shared pieces.** `PostGrid` lists posts as `PostCard`, or as `VerdictCard` (rating first) with `card="verdict"`; `PostRow` is the text-only row; `MoodMark` draws the verdict marker, whose three shapes differ as well as their colours; `ReviewSummary` is the walnut verdict panel in a review; `Prose` styles MDX. Dates are absolute because the site is static. daisyUI is only used for the mobile menu's dropdown.
+**Shared pieces.** `PostGrid` lists posts as `PostCard`, or as `VerdictCard` (rating first) with `card="verdict"`; `PostRow` is the text-only row; `MoodMark` draws the verdict marker, whose three shapes differ as well as their colours; `ReviewSummary` is the walnut verdict panel in a review; `RenovationSteps` is the numbered list with one photo that follows the step pointed at, focused or (below `lg`) scrolled past; `CategoryColumns` gives each topic an everyday photo; `Prose` styles MDX. Dates are absolute because the site is static. daisyUI is only used for the mobile menu's dropdown.
+
+**Photos.** This is a diary of an ordinary flat, not a showroom. Use the owner's own everyday and mid-renovation photos, with plain dated captions; no stock images, glamour shots of the finished rooms or full-bleed photo heroes.
 
 **Fixtures.** `src/components/fixtures/` holds 3D renders of real things in the flat, hung where they would be in a room. The walnut ceiling fan (`CeilingFan`, a looping video) is the site's signature: it hangs in the header of the main pages (`fan` on `PageHeader`: Guides, Verdicts, every post, About), in the right column on desktop and on top on phones, and on the 404. The living room track lights (`TrackLights`) top homepage bands: white on a dark band, black on a light one. Leave the fan off posts, categories and tags, and don't add other objects. They are modelled from the owner's photos in `design/fixtures/`, which says how to render them again; the site ships only the images and video. No clipart, and never a background pattern.
 

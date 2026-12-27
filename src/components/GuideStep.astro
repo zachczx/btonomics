@@ -3,21 +3,25 @@ import type { CollectionEntry } from 'astro:content'
 import { getPostUrl } from '../lib/utils'
 import FormattedDate from './FormattedDate.astro'
 
-// One numbered step of the renovation. Goes inside an <ol>.
+// One numbered step of the renovation. Goes inside the <ol> of RenovationSteps, which marks
+// the step whose photo is showing with data-current.
 interface Props {
     post: CollectionEntry<'blog'>
     label: string
     number: number
+    current?: boolean
 }
-const { post, label, number } = Astro.props
+const { post, label, number, current = false } = Astro.props
 ---
 
-<li class="border-rule border-t">
+<li class="group border-rule border-t" data-step={number} data-current={current ? '' : undefined}>
     <a
         href={getPostUrl(post)}
-        class="hover:text-link-hover grid grid-cols-[2rem_minmax(0,1fr)_auto] items-baseline gap-4 py-4 transition-colors sm:grid-cols-[52px_minmax(0,1fr)_auto]"
+        class="hover:text-link-hover grid scroll-mt-[calc(36svh+7rem)] grid-cols-[2rem_minmax(0,1fr)_auto] items-baseline gap-4 py-4 transition-colors sm:grid-cols-[52px_minmax(0,1fr)_auto] lg:scroll-mt-0"
     >
-        <span class="type-numeral text-[30px]">{number}</span>
+        <span class="type-numeral text-[30px] transition-[font-weight] group-data-current:font-semibold">
+            {number}
+        </span>
         <span class="text-[19px] leading-[1.3] font-medium">{label}</span>
         <FormattedDate
             date={post.data.pubDate}

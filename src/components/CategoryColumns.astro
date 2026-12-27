@@ -1,6 +1,13 @@
 ---
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
 import { getCollection } from 'astro:content'
 import { categories } from '../data/categories'
+import noodleQueue from '../data/blog/general/hill-street-tai-hwa-pork-noodle-bak-chor-mee/IMG_20181006_101707-768x1024.jpg'
+import ceilingFan from '../data/blog/honestReviews/taobao-ceiling-fan-review-noisy-sucks-but-pretty/IMG_20180612_194459-1024x768.jpg'
+import sinkCabinet from '../data/blog/maintenance/mold-invasion/PXL_20250302_074649567.webp'
+import cables from '../data/blog/renovation/having-hdb-do-cement-screeding-for-our-bto-home/20180326_17363911-1024x554.jpg'
+import parcel from '../data/blog/shopping/how-to-buy-lights-from-taobao/CameraZOOM-20180310165408471-1-768x1024.jpg'
 import { getCategorySlug } from '../lib/utils'
 
 interface Props {
@@ -8,6 +15,17 @@ interface Props {
     exclude?: string
 }
 const { exclude } = Astro.props
+
+// Everyday photos from each category's own posts, never glamour shots of the flat. They live here
+// and not in categories.ts because astro.config.mjs imports that file.
+const photos: Record<string, ImageMetadata> = {
+    renovation: cables,
+    'honest-reviews': ceilingFan,
+    shopping: parcel,
+    maintenance: sinkCabinet,
+    general: noodleQueue,
+}
+
 const posts = await getCollection('blog')
 const shown = categories
     .filter((cat) => cat.slug !== exclude)
@@ -27,15 +45,27 @@ const shown = categories
     {shown.map((cat) => (
         <a
             href={`/${cat.slug}`}
-            class="border-walnut hover:text-link-hover border-t pt-4 transition-colors"
+            class="hover:text-link-hover grid grid-cols-[104px_minmax(0,1fr)] gap-x-5 transition-colors sm:block"
         >
-            <span class="flex items-baseline justify-between gap-3">
-                <span class="type-subhead">{cat.name}</span>
-                <span class="text-sm whitespace-nowrap tabular-nums">
-                    {cat.count} {cat.count === 1 ? 'post' : 'posts'}
+            <Image
+                src={photos[cat.slug]}
+                alt=""
+                width={400}
+                height={500}
+                fit="cover"
+                widths={[208, 312, 400, 520]}
+                sizes="(min-width: 1024px) 260px, (min-width: 768px) 30vw, (min-width: 640px) 44vw, 104px"
+                class="aspect-4/5 w-full rounded object-cover"
+            />
+            <span class="block sm:mt-4">
+                <span class="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <span class="type-subhead">{cat.name}</span>
+                    <span class="text-sm whitespace-nowrap tabular-nums">
+                        {cat.count} {cat.count === 1 ? 'post' : 'posts'}
+                    </span>
                 </span>
+                <span class="mt-1.5 block text-[15px] leading-[1.45]">{cat.description}</span>
             </span>
-            <span class="mt-2.5 block text-[15px] leading-[1.45]">{cat.description}</span>
         </a>
     ))}
 </nav>

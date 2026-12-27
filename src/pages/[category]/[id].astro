@@ -6,12 +6,14 @@ import ReviewSummary from '../../components/ReviewSummary.astro'
 import PostCard from '../../components/PostCard.astro'
 import BandHeading from '../../components/BandHeading.astro'
 import MoodMark from '../../components/MoodMark.astro'
+import StepNav from '../../components/StepNav.astro'
 import { getCollection, render } from 'astro:content'
 import { Image } from 'astro:assets'
 import Prose from '../../components/Prose.astro'
 import { isReviewPost } from '../../lib/post-semantics'
 import { getCategorySlug, getRelatedPosts } from '../../lib/utils'
 import { getCategoryBySlug } from '../../data/categories'
+import { renovationSteps } from '../../data/homepage'
 import ExpandIcon from '~icons/mingcute/down-line'
 
 export async function getStaticPaths() {
@@ -36,6 +38,9 @@ const categoryName = getCategoryBySlug(categorySlug)?.name ?? d.category
 // Rough reading estimate from the raw body (~200 wpm).
 const wordCount = entry.body?.trim().split(/\s+/).filter(Boolean).length ?? 0
 const readingTime = Math.max(1, Math.round(wordCount / 200))
+
+// 1 to 8 when this post is one of the numbered renovation steps, otherwise 0
+const step = renovationSteps.findIndex((s) => s.slug === d.slug) + 1
 
 const relatedPosts = getRelatedPosts(await getCollection('blog'), entry, 3)
 ---
@@ -64,6 +69,11 @@ const relatedPosts = getRelatedPosts(await getCollection('blog'), entry, 3)
                     </span>
                 )}
                 <span>{readingTime} min read</span>
+                {step > 0 && (
+                    <a href="#steps" class="link-line">
+                        Step {step} of {renovationSteps.length}
+                    </a>
+                )}
             </div>
         </header>
 
@@ -144,19 +154,26 @@ const relatedPosts = getRelatedPosts(await getCollection('blog'), entry, 3)
         </div>
     </div>
 
-    {relatedPosts.length > 0 && (
-        <section class="on-eclipse py-26">
-            <div class="shell">
-                <BandHeading
-                    title="More from the diary"
-                    action={{ href: `/${categorySlug}`, label: `All ${categoryName} posts` }}
-                />
-                <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-                    {relatedPosts.map((p) => (
-                        <PostCard post={p} heading="h3" />
-                    ))}
+    {(step > 0 || relatedPosts.length > 0) && (
+        <section class="on-eclipse space-y-26 py-26">
+            {step > 0 && (
+                <div class="shell">
+                    <StepNav step={step} />
                 </div>
-            </div>
+            )}
+            {relatedPosts.length > 0 && (
+                <div class="shell">
+                    <BandHeading
+                        title="More from the diary"
+                        action={{ href: `/${categorySlug}`, label: `All ${categoryName} posts` }}
+                    />
+                    <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+                        {relatedPosts.map((p) => (
+                            <PostCard post={p} heading="h3" />
+                        ))}
+                    </div>
+                </div>
+            )}
         </section>
     )}
 </Layout>
