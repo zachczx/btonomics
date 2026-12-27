@@ -11,7 +11,13 @@ import { getCollection, render } from 'astro:content'
 import { Image } from 'astro:assets'
 import Prose from '../../components/Prose.astro'
 import { isReviewPost } from '../../lib/post-semantics'
-import { getCategorySlug, getRelatedPosts } from '../../lib/utils'
+import {
+    formatPostNumber,
+    getCategorySlug,
+    getPostNumberId,
+    getPostNumbers,
+    getRelatedPosts,
+} from '../../lib/utils'
 import { getCategoryBySlug } from '../../data/categories'
 import { renovationSteps } from '../../data/homepage'
 import ExpandIcon from '~icons/mingcute/down-line'
@@ -42,7 +48,9 @@ const readingTime = Math.max(1, Math.round(wordCount / 200))
 // 1 to 8 when this post is one of the numbered renovation steps, otherwise 0
 const step = renovationSteps.findIndex((s) => s.slug === d.slug) + 1
 
-const relatedPosts = getRelatedPosts(await getCollection('blog'), entry, 3)
+const allPosts = await getCollection('blog')
+const number = getPostNumbers(allPosts).get(entry.id)!
+const relatedPosts = getRelatedPosts(allPosts, entry, 3)
 ---
 
 <Layout title={d.title} description={d.description}>
@@ -69,6 +77,13 @@ const relatedPosts = getRelatedPosts(await getCollection('blog'), entry, 3)
                     </span>
                 )}
                 <span>{readingTime} min read</span>
+                <a
+                    href={`/blog#${getPostNumberId(number)}`}
+                    class="link-line tabular-nums"
+                    aria-label={`${formatPostNumber(number)} in the diary`}
+                >
+                    {formatPostNumber(number)}
+                </a>
                 {step > 0 && (
                     <a href="#steps" class="link-line">
                         Step {step} of {renovationSteps.length}
