@@ -27,60 +27,53 @@ interface Heading {
 </nav>
 
 <script>
-    // Re-run on every client-router navigation (and the initial load). The page may
-    // render the TOC twice — a collapsible one on mobile and the sticky aside on
-    // desktop — so active state is mirrored across all `.toc` navs.
-    let observer: IntersectionObserver | null = null
+    // The page may render the TOC twice, a collapsible one on mobile and the sticky
+    // aside on desktop, so active state is mirrored across all `.toc` navs.
+    let tocLinks: HTMLAnchorElement[] = []
+    let headings: HTMLElement[] = []
+    let queued = false
 
-    function setupToc() {
-        const tocLinks = document.querySelectorAll('.toc a')
-        if (!tocLinks.length) return
+    // The first heading in the top third of the screen, or, when there is none, the
+    // last one scrolled past: that is the section being read.
+    function getActiveId() {
+        let passed = ''
+        for (const heading of headings) {
+            const { top } = heading.getBoundingClientRect()
+            if (top >= innerHeight * 0.34) break
+            if (top >= 16) return heading.id
+            passed = heading.id
+        }
+        return passed
+    }
 
-        observer?.disconnect()
-        const visibleHeadings = new Map<string, IntersectionObserverEntry>()
-
-        observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    const id = entry.target.getAttribute('id') ?? ''
-                    if (entry.isIntersecting) visibleHeadings.set(id, entry)
-                    else visibleHeadings.delete(id)
-                })
-
-                let activeId = ''
-                if (visibleHeadings.size > 0) {
-                    for (const link of tocLinks) {
-                        const href = link.getAttribute('href')?.substring(1)
-                        if (href && visibleHeadings.has(href)) {
-                            activeId = href
-                            break
-                        }
-                    }
-                }
-
-                if (activeId) {
-                    document
-                        .querySelectorAll('.toc a')
-                        .forEach((l) => l.removeAttribute('data-active'))
-                    document
-                        .querySelectorAll(`.toc a[href="#${activeId}"]`)
-                        .forEach((l) => l.setAttribute('data-active', 'true'))
-                }
-            },
-            { rootMargin: '-16px 0% -66% 0%', threshold: 0 },
-        )
-
-        document
-            .querySelectorAll('article[data-pagefind-body] :is(h1, h2, h3, h4)')
-            .forEach((h) => observer!.observe(h))
-
+    function updateToc() {
+        queued = false
+        const activeHref = `#${getActiveId()}`
         tocLinks.forEach((link) => {
-            link.addEventListener('click', (e) => {
-                document.querySelectorAll('.toc a').forEach((l) => l.removeAttribute('data-active'))
-                ;(e.currentTarget as Element).setAttribute('data-active', 'true')
-            })
+            if (link.getAttribute('href') === activeHref) link.dataset.active = 'true'
+            else delete link.dataset.active
         })
     }
 
+    function queueUpdate() {
+        if (queued || !headings.length) return
+        queued = true
+        requestAnimationFrame(updateToc)
+    }
+
+    // Re-run on every client-router navigation (and the initial load).
+    function setupToc() {
+        tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')]
+        const linked = new Set(tocLinks.map((link) => link.getAttribute('href')?.substring(1)))
+        headings = [
+            ...document.querySelectorAll<HTMLElement>(
+                'article[data-pagefind-body] :is(h1, h2, h3, h4, h5, h6)',
+            ),
+        ].filter((heading) => linked.has(heading.id))
+        queueUpdate()
+    }
+
     document.addEventListener('astro:page-load', setupToc)
+    addEventListener('scroll', queueUpdate, { passive: true })
+    addEventListener('resize', queueUpdate, { passive: true })
 </script>
